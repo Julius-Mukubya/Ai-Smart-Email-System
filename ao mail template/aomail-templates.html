@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Messaging - Aomail</title>
+    <link rel="stylesheet" href="aomail-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .bulk-composer {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 1.5rem;
+            height: calc(100vh - 140px);
+        }
+        .compose-panel {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        .recipients-panel {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+        .panel-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .panel-header h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .placeholder-toolbar {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .placeholder-btn {
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            color: #374151;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .placeholder-btn:hover {
+            background: #e5e7eb;
+            border-color: #9ca3af;
+        }
+        .compose-fields {
+            padding: 0 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .field-row {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .field-row:last-child {
+            border-bottom: none;
+        }
+        .field-label {
+            width: 80px;
+            font-weight: 500;
+            color: #374151;
+            font-size: 0.875rem;
+        }
+        .field-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.875rem;
+            padding: 0.5rem;
+        }
+        .compose-editor {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .editor-content {
+            flex: 1;
+            padding: 1.5rem;
+        }
+        .editor-textarea {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+        .compose-actions {
+            padding: 1rem 1.5rem;
+            background: #f9fafb;
+            border-radius: 0 0 0.75rem 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .recipient-search {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .search-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+        .contact-lists {
+            flex: 1;
+            overflow-y: auto;
+        }
+        .contact-list {
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .list-header {
+            padding: 1rem 1.5rem;
+            background: #f9fafb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+        .list-header:hover {
+            background: #f3f4f6;
+        }
+        .list-title {
+            font-weight: 500;
+            color: #1f2937;
+        }
+        .list-count {
+            font-size: 0.8125rem;
+            color: #6b7280;
+        }
+        .contact-items {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .contact-item {
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid #f9fafb;
+        }
+        .contact-item:hover {
+            background: #f9fafb;
+        }
+        .contact-checkbox {
+            width: 1rem;
+            height: 1rem;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-name {
+            font-weight: 500;
+            color: #1f2937;
+            font-size: 0.875rem;
+        }
+        .contact-email {
+            color: #6b7280;
+            font-size: 0.75rem;
+        }
+        .selected-count {
+            padding: 1rem 1.5rem;
+            background: #eff6ff;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-weight: 500;
+            color: #1e40af;
+        }
+        .preview-panel {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: white;
+            box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+        .preview-panel.open {
+            right: 0;
+        }
+        .preview-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .preview-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        .preview-recipient {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background: #f9fafb;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="logo-text">Aomail</span>
+                </div>
+            </div>
+            
+            <div class="compose-section">
+                <button class="compose-btn" onclick="window.location.href='aomail-compose.html'">
+                    <i class="fas fa-pen"></i>
+                    <span>Compose Email</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="aomail-demo.html" class="nav-link">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                            <span class="count">12</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-ai-assistant.html" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-analytics.html" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-labels.html" class="nav-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-rules.html" class="nav-link">
+                            <i class="fas fa-filter"></i>
+                            <span>Rules</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-search.html" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="aomail-templates.html" class="nav-link">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Bulk Messaging</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1><i class="fas fa-paper-plane"></i> Bulk Messaging</h1>
+                    <p>Compose personalized emails for multiple recipients</p>
+                </div>
+                <div class="page-actions">
+                    <button class="action-btn" onclick="importContacts()">
+                        <i class="fas fa-upload"></i>
+                        Import Contacts
+                    </button>
+                    <button class="action-btn" onclick="togglePreview()">
+                        <i class="fas fa-eye"></i>
+                        Preview Messages
+                    </button>
+                    <button class="action-btn primary" onclick="sendBulkMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                        Send to Selected
+                    </button>
+                </div>
+            </header>
+
+            <!-- Bulk Composer -->
+            <div class="analytics-content">
+                <div class="bulk-composer">
+                    <!-- Compose Panel -->
+                    <div class="compose-panel">
+                        <div class="panel-header">
+                            <h3>Compose Message</h3>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="action-btn" onclick="saveDraft()">
+                                    <i class="fas fa-save"></i>
+                                    Save Draft
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Placeholder Toolbar -->
+                        <div class="placeholder-toolbar">
+                            <span style="font-size: 0.875rem; color: #6b7280; margin-right: 0.5rem;">Insert placeholders:</span>
+                            <button class="placeholder-btn" onclick="insertPlaceholder('{{name}}')">
+                                <i class="fas fa-user"></i> Name
+                            </button>
+                            <button class="placeholder-btn" onclick="insertPlaceholder('{{email}}')">
+                                <i class="fas fa-envelope"></i> Email
+                            </button>
+                            <button class="placeholder-btn" onclick="insertPlaceholder('{{company}}')">
+                                <i class="fas fa-building"></i> Company
+                            </button>
+                            <button class="placeholder-btn" onclick="insertPlaceholder('{{phone}}')">
+                                <i class="fas fa-phone"></i> Phone
+                            </button>
+                            <button class="placeholder-btn" onclick="insertPlaceholder('{{custom1}}')">
+                                <i class="fas fa-tag"></i> Custom 1
+                            </button>
+                            <button class="placeholder-btn" onclick="insertPlaceholder('{{custom2}}')">
+                                <i class="fas fa-tag"></i> Custom 2
+                            </button>
+                        </div>
+
+                        <!-- Email Fields -->
+                        <div class="compose-fields">
+                            <div class="field-row">
+                                <label class="field-label">Subject:</label>
+                                <input type="text" class="field-input" id="emailSubject" placeholder="Enter subject line (you can use placeholders like {{name}})...">
+                            </div>
+                        </div>
+
+                        <!-- Editor -->
+                        <div class="compose-editor">
+                            <div class="editor-content">
+                                <textarea class="editor-textarea" id="emailContent" placeholder="Write your message here...
+
+You can use placeholders like:
+- {{name}} for recipient's name
+- {{company}} for company name
+- {{email}} for email address
+- {{phone}} for phone number
+- {{custom1}} and {{custom2}} for custom fields
+
+Example:
+Hi {{name}},
+
+I hope this email finds you well. I wanted to reach out to you at {{company}} regarding our upcoming collaboration...
+
+Best regards,
+Your Name"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="compose-actions">
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="action-btn" onclick="saveDraft()">
+                                    <i class="fas fa-save"></i>
+                                    Save Draft
+                                </button>
+                                <button class="action-btn" onclick="togglePreview()">
+                                    <i class="fas fa-eye"></i>
+                                    Preview
+                                </button>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <button class="action-btn ai-btn" onclick="enhanceWithAI()">
+                                    <i class="fas fa-robot"></i>
+                                    AI Enhance
+                                </button>
+                                <button class="action-btn primary" onclick="sendBulkMessage()" id="sendButton" disabled>
+                                    <i class="fas fa-paper-plane"></i>
+                                    Send to <span id="selectedCount">0</span> Recipients
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipients Panel -->
+                    <div class="recipients-panel">
+                        <div class="panel-header">
+                            <h3>Select Recipients</h3>
+                            <button class="action-btn" onclick="selectAll()">
+                                <i class="fas fa-check-double"></i>
+                                Select All
+                            </button>
+                        </div>
+
+                        <!-- Search -->
+                        <div class="recipient-search">
+                            <input type="text" class="search-input" placeholder="Search contacts..." onkeyup="searchContacts(this.value)">
+                        </div>
+
+                        <!-- Contact Lists -->
+                        <div class="contact-lists">
+                            <!-- Marketing List -->
+                            <div class="contact-list">
+                                <div class="list-header" onclick="toggleList('marketing')">
+                                    <div>
+                                        <div class="list-title">Marketing Subscribers</div>
+                                        <div class="list-count">2,847 contacts</div>
+                                    </div>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="contact-items" id="marketing-contacts">
+                                    <div class="contact-item">
+                                        <input type="checkbox" class="contact-checkbox" data-name="John Smith" data-email="john.smith@company.com" data-company="Tech Corp" data-phone="+1-555-0123" onchange="updateSelection()">
+                                        <div class="contact-info">
+                                            <div class="contact-name">John Smith</div>
+                                            <div class="contact-email">john.smith@company.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <input type="checkbox" class="contact-checkbox" data-name="Sarah Johnson" data-email="sarah.j@marketing.com" data-company="Marketing Pro" data-phone="+1-555-0124" onchange="updateSelection()">
+                                        <div class="contact-info">
+                                            <div class="contact-name">Sarah Johnson</div>
+                                            <div class="contact-email">sarah.j@marketing.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <input type="checkbox" class="contact-checkbox" data-name="Mike Davis" data-email="mike.davis@startup.io" data-company="Startup Inc" data-phone="+1-555-0125" onchange="updateSelection()">
+                                        <div class="contact-info">
+                                            <div class="contact-name">Mike Davis</div>
+                                            <div class="contact-email">mike.davis@startup.io</div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <input type="checkbox" class="contact-checkbox" data-name="Emily Chen" data-email="emily.chen@design.co" data-company="Design Co" data-phone="+1-555-0126" onchange="updateSelection()">
+                                        <div class="contact-info">
+                                            <div class="contact-name">Emily Chen</div>
+                                            <div class="contact-email">emily.chen@design.co</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Newsletter List -->
+                            <div class="contact-list">
+                                <div class="list-header" onclick="toggleList('newsletter')">
+                                    <div>
+                                        <div class="list-title">Newsletter Subscribers</div>
+                                        <div class="list-count">1,234 contacts</div>
+                                    </div>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="contact-items" id="newsletter-contacts" style="display: none;">
+                                    <div class="contact-item">
+                                        <input type="checkbox" class="contact-checkbox" data-name="Alex Rodriguez" data-email="alex.r@news.com" data-company="News Corp" data-phone="+1-555-0127" onchange="updateSelection()">
+                                        <div class="contact-info">
+                                            <div class="contact-name">Alex Rodriguez</div>
+                                            <div class="contact-email">alex.r@news.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <input type="checkbox" class="contact-checkbox" data-name="Lisa Wang" data-email="lisa.wang@blog.net" data-company="Blog Network" data-phone="+1-555-0128" onchange="updateSelection()">
+                                        <div class="contact-info">
+                                            <div class="contact-name">Lisa Wang</div>
+                                            <div class="contact-email">lisa.wang@blog.net</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- VIP Customers -->
+                            <div class="contact-list">
+                                <div class="list-header" onclick="toggleList('vip')">
+                                    <div>
+                                        <div class="list-title">VIP Customers</div>
+                                        <div class="list-count">442 contacts</div>
+                                    </div>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="contact-items" id="vip-contacts" style="display: none;">
+                                    <div class="contact-item">
+                                        <input type="checkbox" class="contact-checkbox" data-name="Robert Taylor" data-email="robert.t@enterprise.com" data-company="Enterprise Solutions" data-phone="+1-555-0129" onchange="updateSelection()">
+                                        <div class="contact-info">
+                                            <div class="contact-name">Robert Taylor</div>
+                                            <div class="contact-email">robert.t@enterprise.com</div>
+                                        </div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <input type="checkbox" class="contact-checkbox" data-name="Jennifer Lee" data-email="jennifer.lee@premium.co" data-company="Premium Co" data-phone="+1-555-0130" onchange="updateSelection()">
+                                        <div class="contact-info">
+                                            <div class="contact-name">Jennifer Lee</div>
+                                            <div class="contact-email">jennifer.lee@premium.co</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Selected Count -->
+                        <div class="selected-count" id="selectedCountDisplay">
+                            0 recipients selected
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="preview-panel" id="previewPanel">
+                <div class="preview-header">
+                    <h3>Message Preview</h3>
+                    <button class="action-btn" onclick="togglePreview()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="preview-content" id="previewContent">
+                    <p style="color: #6b7280; text-align: center; margin-top: 2rem;">Select recipients to see personalized message previews</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="aomail-script.js"></script>
+    <script>
+        let selectedRecipients = [];
+
+        // Placeholder insertion
+        function insertPlaceholder(placeholder) {
+            const textarea = document.getElementById('emailContent');
+            const cursorPos = textarea.selectionStart;
+            const textBefore = textarea.value.substring(0, cursorPos);
+            const textAfter = textarea.value.substring(cursorPos);
+            
+            textarea.value = textBefore + placeholder + textAfter;
+            textarea.focus();
+            textarea.setSelectionRange(cursorPos + placeholder.length, cursorPos + placeholder.length);
+            
+            showNotification(`Inserted ${placeholder} placeholder`, 'success');
+        }
+
+        // Contact list toggle
+        function toggleList(listId) {
+            const contactItems = document.getElementById(listId + '-contacts');
+            const isVisible = contactItems.style.display !== 'none';
+            
+            contactItems.style.display = isVisible ? 'none' : 'block';
+            
+            // Toggle chevron icon
+            const header = contactItems.previousElementSibling;
+            const icon = header.querySelector('i');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        }
+
+        // Update selection count and enable/disable send button
+        function updateSelection() {
+            const checkboxes = document.querySelectorAll('.contact-checkbox:checked');
+            const count = checkboxes.length;
+            
+            selectedRecipients = Array.from(checkboxes).map(cb => ({
+                name: cb.dataset.name,
+                email: cb.dataset.email,
+                company: cb.dataset.company,
+                phone: cb.dataset.phone
+            }));
+            
+            document.getElementById('selectedCount').textContent = count;
+            document.getElementById('selectedCountDisplay').textContent = `${count} recipients selected`;
+            document.getElementById('sendButton').disabled = count === 0;
+            
+            // Update preview if panel is open
+            if (document.getElementById('previewPanel').classList.contains('open')) {
+                updatePreview();
+            }
+        }
+
+        // Select all contacts
+        function selectAll() {
+            const checkboxes = document.querySelectorAll('.contact-checkbox');
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            
+            checkboxes.forEach(cb => {
+                cb.checked = !allChecked;
+            });
+            
+            updateSelection();
+            showNotification(allChecked ? 'All contacts deselected' : 'All contacts selected', 'info');
+        }
+
+        // Search contacts
+        function searchContacts(query) {
+            const contactItems = document.querySelectorAll('.contact-item');
+            const searchTerm = query.toLowerCase();
+            
+            contactItems.forEach(item => {
+                const name = item.querySelector('.contact-name').textContent.toLowerCase();
+                const email = item.querySelector('.contact-email').textContent.toLowerCase();
+                
+                if (name.includes(searchTerm) || email.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Toggle preview panel
+        function togglePreview() {
+            const panel = document.getElementById('previewPanel');
+            panel.classList.toggle('open');
+            
+            if (panel.classList.contains('open')) {
+                updatePreview();
+            }
+        }
+
+        // Update preview content
+        function updatePreview() {
+            const subject = document.getElementById('emailSubject').value;
+            const content = document.getElementById('emailContent').value;
+            const previewContent = document.getElementById('previewContent');
+            
+            if (selectedRecipients.length === 0) {
+                previewContent.innerHTML = '<p style="color: #6b7280; text-align: center; margin-top: 2rem;">Select recipients to see personalized message previews</p>';
+                return;
+            }
+            
+            let previewHTML = '';
+            
+            selectedRecipients.slice(0, 3).forEach(recipient => {
+                const personalizedSubject = replacePlaceholders(subject, recipient);
+                const personalizedContent = replacePlaceholders(content, recipient);
+                
+                previewHTML += `
+                    <div class="preview-recipient">
+                        <h4 style="margin-bottom: 0.5rem; color: #1f2937;">To: ${recipient.name} (${recipient.email})</h4>
+                        <div style="margin-bottom: 0.75rem;">
+                            <strong>Subject:</strong> ${personalizedSubject || 'No subject'}
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 0.375rem; border: 1px solid #e5e7eb;">
+                            ${personalizedContent.replace(/\n/g, '<br>') || 'No content'}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            if (selectedRecipients.length > 3) {
+                previewHTML += `<p style="color: #6b7280; text-align: center; margin-top: 1rem;">... and ${selectedRecipients.length - 3} more recipients</p>`;
+            }
+            
+            previewContent.innerHTML = previewHTML;
+        }
+
+        // Replace placeholders with actual data
+        function replacePlaceholders(text, recipient) {
+            return text
+                .replace(/\{\{name\}\}/g, recipient.name || '[Name]')
+                .replace(/\{\{email\}\}/g, recipient.email || '[Email]')
+                .replace(/\{\{company\}\}/g, recipient.company || '[Company]')
+                .replace(/\{\{phone\}\}/g, recipient.phone || '[Phone]')
+                .replace(/\{\{custom1\}\}/g, '[Custom 1]')
+                .replace(/\{\{custom2\}\}/g, '[Custom 2]');
+        }
+
+        // Send bulk message
+        function sendBulkMessage() {
+            if (selectedRecipients.length === 0) {
+                showNotification('Please select at least one recipient', 'error');
+                return;
+            }
+            
+            const subject = document.getElementById('emailSubject').value;
+            const content = document.getElementById('emailContent').value;
+            
+            if (!subject.trim() || !content.trim()) {
+                showNotification('Please enter both subject and message content', 'error');
+                return;
+            }
+            
+            // Simulate sending process
+            showNotification(`Sending personalized emails to ${selectedRecipients.length} recipients...`, 'info');
+            
+            setTimeout(() => {
+                showNotification(`Successfully sent ${selectedRecipients.length} personalized emails!`, 'success');
+                
+                // Reset form
+                document.getElementById('emailSubject').value = '';
+                document.getElementById('emailContent').value = '';
+                document.querySelectorAll('.contact-checkbox').forEach(cb => cb.checked = false);
+                updateSelection();
+                
+                // Close preview panel
+                document.getElementById('previewPanel').classList.remove('open');
+            }, 2000);
+        }
+
+        // Save draft
+        function saveDraft() {
+            showNotification('Draft saved successfully!', 'success');
+        }
+
+        // Import contacts
+        function importContacts() {
+            showNotification('Opening contact import wizard...', 'info');
+        }
+
+        // AI enhance
+        function enhanceWithAI() {
+            showNotification('AI is enhancing your message...', 'info');
+            setTimeout(() => {
+                showNotification('Message enhanced with AI suggestions!', 'success');
+            }, 2000);
+        }
+
+        // Auto-update preview when content changes
+        document.getElementById('emailSubject').addEventListener('input', () => {
+            if (document.getElementById('previewPanel').classList.contains('open')) {
+                updatePreview();
+            }
+        });
+
+        document.getElementById('emailContent').addEventListener('input', () => {
+            if (document.getElementById('previewPanel').classList.contains('open')) {
+                updatePreview();
+            }
+        });
+    </script>
+</body>
+</html>
