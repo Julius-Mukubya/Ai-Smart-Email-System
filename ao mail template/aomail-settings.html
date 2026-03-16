@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Aomail</title>
+    <link rel="stylesheet" href="aomail-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .settings-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .settings-section {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .settings-section h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #4f46e5;
+        }
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="logo-text">Aomail</span>
+                </div>
+            </div>
+            
+            <div class="compose-section">
+                <a href="aomail-demo.html" class="compose-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Inbox</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="aomail-demo.html" class="nav-link">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-ai-assistant.html" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-analytics.html" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-labels.html" class="nav-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-rules.html" class="nav-link">
+                            <i class="fas fa-filter"></i>
+                            <span>Rules</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-search.html" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="aomail-settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-section">
+                    <h1 style="font-size: 1.5rem; font-weight: 600; color: #1f2937;">Settings</h1>
+                </div>
+                <div class="user-section">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/32x32/4F46E5/FFFFFF?text=U" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="settings-container">
+                <!-- Account Settings -->
+                <div class="settings-section">
+                    <h3>
+                        <i class="fas fa-user"></i>
+                        Account Settings
+                    </h3>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" value="user@example.com" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" value="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="timezone">Timezone</label>
+                        <select id="timezone">
+                            <option>UTC-8 (Pacific Time)</option>
+                            <option>UTC-5 (Eastern Time)</option>
+                            <option>UTC+0 (GMT)</option>
+                            <option>UTC+1 (Central European Time)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- AI Settings -->
+                <div class="settings-section">
+                    <h3>
+                        <i class="fas fa-robot"></i>
+                        AI Assistant Settings
+                    </h3>
+                    <div class="form-group">
+                        <label>Enable AI Email Summaries</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Enable AI Reply Suggestions</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="ai-provider">AI Provider</label>
+                        <select id="ai-provider">
+                            <option>Google Gemini</option>
+                            <option>OpenAI GPT-4</option>
+                            <option>Anthropic Claude</option>
+                            <option>Mistral AI</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ai-tone">Default AI Tone</label>
+                        <select id="ai-tone">
+                            <option>Professional</option>
+                            <option>Friendly</option>
+                            <option>Formal</option>
+                            <option>Casual</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Email Settings -->
+                <div class="settings-section">
+                    <h3>
+                        <i class="fas fa-envelope"></i>
+                        Email Settings
+                    </h3>
+                    <div class="form-group">
+                        <label>Auto-categorize emails</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Show email previews</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label for="emails-per-page">Emails per page</label>
+                        <select id="emails-per-page">
+                            <option>25</option>
+                            <option selected>50</option>
+                            <option>100</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="signature">Email Signature</label>
+                        <textarea id="signature" rows="4" placeholder="Enter your email signature...">Best regards,
+John Doe
+Senior Developer
+Company Name</textarea>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="settings-section">
+                    <h3>
+                        <i class="fas fa-bell"></i>
+                        Notifications
+                    </h3>
+                    <div class="form-group">
+                        <label>Desktop notifications</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Email notifications</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>Notify for important emails only</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Privacy & Security -->
+                <div class="settings-section">
+                    <h3>
+                        <i class="fas fa-shield-alt"></i>
+                        Privacy & Security
+                    </h3>
+                    <div class="form-group">
+                        <label>Two-factor authentication</label>
+                        <button class="action-btn">Enable 2FA</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Data encryption</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked disabled>
+                            <span class="slider"></span>
+                        </label>
+                        <small style="color: #6b7280; font-size: 0.75rem;">Always enabled for security</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Allow AI training on my data</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                        <small style="color: #6b7280; font-size: 0.75rem;">We never train AI models on your emails by default</small>
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="action-btn primary" style="padding: 0.75rem 2rem; font-size: 1rem;">
+                        <i class="fas fa-save"></i>
+                        Save Settings
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="aomail-script.js"></script>
+    <script>
+        // Settings-specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Save settings functionality
+            document.querySelector('.action-btn.primary').addEventListener('click', function() {
+                showNotification('Settings saved successfully!', 'success');
+            });
+
+            // 2FA enable button
+            document.querySelector('.action-btn:not(.primary)').addEventListener('click', function() {
+                showNotification('2FA setup initiated. Check your email for instructions.', 'info');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labels - Aomail</title>
+    <link rel="stylesheet" href="aomail-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="logo-text">Aomail</span>
+                </div>
+            </div>
+            
+            <div class="compose-section">
+                <button class="compose-btn">
+                    <i class="fas fa-pen"></i>
+                    <span>New Email</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="aomail-demo.html" class="nav-link">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                            <span class="count">12</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-ai-assistant.html" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-analytics.html" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="aomail-labels.html" class="nav-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-rules.html" class="nav-link">
+                            <i class="fas fa-filter"></i>
+                            <span>Rules</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-search.html" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1><i class="fas fa-tags"></i> Labels Management</h1>
+                    <p>Organize your emails with custom labels</p>
+                </div>
+                <div class="page-actions">
+                    <button class="action-btn primary">
+                        <i class="fas fa-plus"></i>
+                        Create Label
+                    </button>
+                </div>
+            </header>
+
+            <!-- Labels Content -->
+            <div class="analytics-content">
+                <!-- Labels Overview -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Total Labels</h3>
+                            <p class="metric-value">24</p>
+                            <span class="metric-change neutral">8 categories</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Labeled Emails</h3>
+                            <p class="metric-value">1,847</p>
+                            <span class="metric-change positive">65% of total</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Auto-Applied</h3>
+                            <p class="metric-value">1,234</p>
+                            <span class="metric-change positive">67% success rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Labels List -->
+                <div class="ai-agents-section">
+                    <div class="section-header">
+                        <h3>Your Labels</h3>
+                        <div class="section-controls" style="display: flex; gap: 1rem; align-items: center;">
+                            <div class="search-box small">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search labels...">
+                            </div>
+                            <select class="sort-select">
+                                <option>Sort by Name</option>
+                                <option>Sort by Usage</option>
+                                <option>Sort by Date Created</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="agents-grid">
+                        <!-- Work Label -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #dbeafe;">
+                                    <i class="fas fa-briefcase" style="color: #1e40af;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Work</h4>
+                                    <p>General work-related emails</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <span class="label work">Work</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    847 emails
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-robot"></i>
+                                    Auto-applied
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-eye"></i>
+                                    View Emails
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Urgent Label -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #fee2e2;">
+                                    <i class="fas fa-exclamation" style="color: #dc2626;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Urgent</h4>
+                                    <p>High priority emails requiring immediate attention</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <span class="label urgent">Urgent</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    156 emails
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-robot"></i>
+                                    Auto-applied
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-eye"></i>
+                                    View Emails
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Marketing Label -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #d1fae5;">
+                                    <i class="fas fa-bullhorn" style="color: #059669;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Marketing</h4>
+                                    <p>Promotional and marketing emails</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <span class="label marketing">Marketing</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    423 emails
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-robot"></i>
+                                    Auto-applied
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-eye"></i>
+                                    View Emails
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Development Label -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Development</h4>
+                                    <p>Code reviews, deployments, and dev updates</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <span class="label dev">Development</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    234 emails
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-robot"></i>
+                                    Auto-applied
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-eye"></i>
+                                    View Emails
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Personal Label -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #fef3c7;">
+                                    <i class="fas fa-user" style="color: #d97706;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Personal</h4>
+                                    <p>Personal and family-related emails</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <span class="label" style="background: #fef3c7; color: #d97706;">Personal</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    187 emails
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-user"></i>
+                                    Manual only
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-eye"></i>
+                                    View Emails
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Finance Label -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #f3e8ff;">
+                                    <i class="fas fa-dollar-sign" style="color: #7c3aed;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Finance</h4>
+                                    <p>Banking, invoices, and financial emails</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <span class="label" style="background: #f3e8ff; color: #7c3aed;">Finance</span>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    89 emails
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-robot"></i>
+                                    Auto-applied
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-eye"></i>
+                                    View Emails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="aomail-script.js"></script>
+</body>
+</html>

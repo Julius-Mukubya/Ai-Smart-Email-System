@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search - Aomail</title>
+    <link rel="stylesheet" href="aomail-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="logo-text">Aomail</span>
+                </div>
+            </div>
+            
+            <div class="compose-section">
+                <button class="compose-btn">
+                    <i class="fas fa-pen"></i>
+                    <span>New Email</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="aomail-demo.html" class="nav-link">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                            <span class="count">12</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-ai-assistant.html" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-analytics.html" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-labels.html" class="nav-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-rules.html" class="nav-link">
+                            <i class="fas fa-filter"></i>
+                            <span>Rules</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="aomail-search.html" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Search Header -->
+            <header class="top-bar">
+                <div class="search-section" style="flex: 1; max-width: none;">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search emails, ask AI questions, or use natural language..." value="project meeting notes from last week">
+                        <button class="ai-search-btn">
+                            <i class="fas fa-magic"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="user-section">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/32x32/4F46E5/FFFFFF?text=U" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Search Content -->
+            <div class="analytics-content">
+                <!-- Search Filters -->
+                <div class="ai-agents-section" style="margin-bottom: 1rem;">
+                    <div class="section-header">
+                        <h3>Search Filters</h3>
+                        <button class="create-agent-btn" style="background: #6b7280;">
+                            <i class="fas fa-sliders-h"></i>
+                            Advanced Filters
+                        </button>
+                    </div>
+                    
+                    <div class="quick-actions" style="margin-bottom: 0;">
+                        <button class="quick-action-btn">
+                            <i class="fas fa-calendar"></i>
+                            Last 7 days
+                        </button>
+                        <button class="quick-action-btn">
+                    

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aomail - AI-Powered Email Management</title>
+    <link rel="stylesheet" href="aomail-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="logo-text">Aomail</span>
+                </div>
+            </div>
+            
+            <div class="compose-section">
+                <button class="compose-btn">
+                    <i class="fas fa-pen"></i>
+                    <span>New Email</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item active">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                            <span class="count">12</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-filter"></i>
+                            <span>Rules</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="search-section">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search emails or ask AI questions...">
+                        <button class="ai-search-btn">
+                            <i class="fas fa-magic"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="user-section">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/32x32/4F46E5/FFFFFF?text=U" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Email Categories -->
+            <div class="categories-bar">
+                <div class="category-tabs">
+                    <button class="category-tab active">
+                        <i class="fas fa-star"></i>
+                        <span>Important</span>
+                        <span class="tab-count">5</span>
+                    </button>
+                    <button class="category-tab">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Informative</span>
+                        <span class="tab-count">7</span>
+                    </button>
+                    <button class="category-tab">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>Useless</span>
+                        <span class="tab-count">15</span>
+                    </button>
+                    <button class="category-tab">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Category</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Email List and Content -->
+            <div class="email-workspace">
+                <!-- Email List -->
+                <div class="email-list">
+                    <div class="email-list-header">
+                        <div class="list-controls">
+                            <input type="checkbox" class="select-all">
+                            <button class="action-btn" title="Archive">
+                                <i class="fas fa-archive"></i>
+                            </button>
+                            <button class="action-btn" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="action-btn" title="Mark as read">
+                                <i class="fas fa-envelope-open"></i>
+                            </button>
+                        </div>
+                        <div class="sort-controls">
+                            <select class="sort-select">
+                                <option>Sort by Date</option>
+                                <option>Sort by Sender</option>
+                                <option>Sort by Subject</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="email-items">
+                        <!-- Email Item 1 -->
+                        <div class="email-item unread selected">
+                            <div class="email-checkbox">
+                                <input type="checkbox" checked>
+                            </div>
+                            <div class="email-content">
+                                <div class="email-header">
+                                    <div class="sender-info">
+                                        <span class="sender-name">John Smith</span>
+                                        <span class="sender-email">john@company.com</span>
+                                    </div>
+                                    <div class="email-meta">
+                                        <span class="email-time">2:30 PM</span>
+                                        <div class="email-labels">
+                                            <span class="label work">Work</span>
+                                            <span class="label urgent">Urgent</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="email-subject">
+                                    Project Update - Q1 Review Meeting
+                                </div>
+                                <div class="email-preview">
+                                    Hi team, I wanted to share the latest updates on our Q1 project review. We've made significant progress...
+                                </div>
+                                <div class="ai-summary">
+                                    <i class="fas fa-robot"></i>
+                                    <span>AI Summary: Meeting scheduled for Q1 review, requires preparation of project reports</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email Item 2 -->
+                        <div class="email-item">
+                            <div class="email-checkbox">
+                                <input type="checkbox">
+                            </div>
+                            <div class="email-content">
+                                <div class="email-header">
+                                    <div class="sender-info">
+                                        <span class="sender-name">Sarah Johnson</span>
+                                        <span class="sender-email">sarah@marketing.com</span>
+                                    </div>
+                                    <div class="email-meta">
+                                        <span class="email-time">1:15 PM</span>
+                                        <div class="email-labels">
+                                            <span class="label marketing">Marketing</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="email-subject">
+                                    New Campaign Performance Report
+                                </div>
+                                <div class="email-preview">
+                                    The latest campaign metrics are in! Our conversion rate has improved by 23% compared to last month...
+                                </div>
+                                <div class="ai-summary">
+                                    <i class="fas fa-robot"></i>
+                                    <span>AI Summary: Campaign performance improved, 23% increase in conversions</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Email Item 3 -->
+                        <div class="email-item">
+                            <div class="email-checkbox">
+                                <input type="checkbox">
+                            </div>
+                            <div class="email-content">
+                                <div class="email-header">
+                                    <div class="sender-info">
+                                        <span class="sender-name">GitHub</span>
+                                        <span class="sender-email">noreply@github.com</span>
+                                    </div>
+                                    <div class="email-meta">
+                                        <span class="email-time">11:45 AM</span>
+                                        <div class="email-labels">
+                                            <span class="label dev">Development</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="email-subject">
+                                    [aomail-app] New pull request opened
+                                </div>
+                                <div class="email-preview">
+                                    A new pull request has been opened in your repository. Please review the changes...
+                                </div>
+                                <div class="ai-summary">
+                                    <i class="fas fa-robot"></i>
+                                    <span>AI Summary: Code review required for new pull request</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Content Viewer -->
+                <div class="email-viewer">
+                    <div class="email-viewer-header">
+                        <div class="email-actions">
+                            <button class="action-btn primary">
+                                <i class="fas fa-reply"></i>
+                                Reply
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-reply-all"></i>
+                                Reply All
+                            </button>
+                            <button class="action-btn">
+                                <i class="fas fa-forward"></i>
+                                Forward
+                            </button>
+                            <button class="action-btn ai-btn">
+                                <i class="fas fa-robot"></i>
+                                AI Reply
+                            </button>
+                        </div>
+                        <div class="email-tools">
+                            <button class="tool-btn" title="Archive">
+                                <i class="fas fa-archive"></i>
+                            </button>
+                            <button class="tool-btn" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="tool-btn" title="Mark as spam">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="email-content-area">
+                        <div class="email-header-full">
+                            <div class="sender-avatar">
+                                <img src="https://via.placeholder.com/48x48/4F46E5/FFFFFF?text=JS" alt="John Smith">
+                            </div>
+                            <div class="sender-details">
+                                <h3 class="sender-name">John Smith</h3>
+                                <p class="sender-email">john@company.com</p>
+                                <p class="email-date">Today at 2:30 PM</p>
+                            </div>
+                            <div class="email-subject-full">
+                                <h2>Project Update - Q1 Review Meeting</h2>
+                            </div>
+                        </div>
+
+                        <div class="email-body">
+                            <p>Hi team,</p>
+                            <p>I wanted to share the latest updates on our Q1 project review. We've made significant progress on several fronts:</p>
+                            
+                            <ul>
+                                <li><strong>Development:</strong> 85% completion rate on core features</li>
+                                <li><strong>Testing:</strong> All critical bugs resolved, minor issues being addressed</li>
+                                <li><strong>Documentation:</strong> User guides and API docs updated</li>
+                            </ul>
+
+                            <p>We need to schedule a review meeting for next week. Please let me know your availability for:</p>
+                            <ul>
+                                <li>Tuesday, March 19th - 2:00 PM</li>
+                                <li>Wednesday, March 20th - 10:00 AM</li>
+                                <li>Thursday, March 21st - 3:00 PM</li>
+                            </ul>
+
+                            <p>Please come prepared with your project reports and any blockers you're facing.</p>
+
+                            <p>Best regards,<br>John</p>
+                        </div>
+
+                        <div class="ai-insights">
+                            <div class="ai-insight-card">
+                                <div class="ai-card-header">
+                                    <i class="fas fa-robot"></i>
+                                    <h4>AI Insights</h4>
+                                </div>
+                                <div class="ai-card-content">
+                                    <div class="insight-item">
+                                        <i class="fas fa-calendar"></i>
+                                        <span>Meeting request detected - 3 time slots proposed</span>
+                                    </div>
+                                    <div class="insight-item">
+                                        <i class="fas fa-tasks"></i>
+                                        <span>Action required: Prepare project reports</span>
+                                    </div>
+                                    <div class="insight-item">
+                                        <i class="fas fa-clock"></i>
+                                        <span>Response expected within 2 days</span>
+                                    </div>
+                                </div>
+                                <div class="ai-actions">
+                                    <button class="ai-action-btn">
+                                        <i class="fas fa-calendar-plus"></i>
+                                        Add to Calendar
+                                    </button>
+                                    <button class="ai-action-btn">
+                                        <i class="fas fa-reply"></i>
+                                        Generate Reply
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI Assistant Panel (Collapsible) -->
+        <div class="ai-panel">
+            <div class="ai-panel-header">
+                <h3>
+                    <i class="fas fa-robot"></i>
+                    AI Assistant
+                </h3>
+                <button class="panel-toggle">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="ai-panel-content">
+                <div class="ai-chat">
+                    <div class="chat-message ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>I've analyzed your recent emails. You have 3 urgent items that need attention and 2 meetings to schedule.</p>
+                        </div>
+                    </div>
+                    <div class="chat-message user-message">
+                        <div class="message-content">
+                            <p>Can you help me draft a reply to John's meeting request?</p>
+                        </div>
+                        <div class="message-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="chat-message ai-message">
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>I'll help you draft a professional reply. Based on the email, I suggest confirming your availability and mentioning any preparation you'll need.</p>
+                            <div class="suggested-reply">
+                                <h5>Suggested Reply:</h5>
+                                <p>"Hi John, Thanks for the update. I'm available for the Tuesday 2:00 PM slot. I'll prepare the project reports as requested. Looking forward to the review meeting."</p>
+                                <button class="use-suggestion-btn">Use This Reply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-input">
+                    <input type="text" placeholder="Ask AI anything about your emails...">
+                    <button class="send-btn">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="aomail-script.js"></script>
+</body>
+</html>

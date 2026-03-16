@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compose Email - Aomail</title>
+    <link rel="stylesheet" href="aomail-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .compose-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1rem;
+            height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+        }
+        .compose-header {
+            background: white;
+            border-radius: 0.75rem 0.75rem 0 0;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: between;
+            align-items: center;
+        }
+        .compose-form {
+            background: white;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-radius: 0 0 0.75rem 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .compose-fields {
+            padding: 0 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .field-row {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .field-row:last-child {
+            border-bottom: none;
+        }
+        .field-label {
+            width: 80px;
+            font-weight: 500;
+            color: #374151;
+            font-size: 0.875rem;
+        }
+        .field-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 0.875rem;
+            padding: 0.5rem;
+        }
+        .compose-editor {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .editor-toolbar {
+            padding: 0.75rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .editor-btn {
+            background: none;
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            color: #374151;
+            transition: all 0.2s;
+        }
+        .editor-btn:hover {
+            background: #f3f4f6;
+            border-color: #9ca3af;
+        }
+        .editor-btn.active {
+            background: #4f46e5;
+            color: white;
+            border-color: #4f46e5;
+        }
+        .editor-content {
+            flex: 1;
+            padding: 1.5rem;
+        }
+        .editor-textarea {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+        }
+        .compose-actions {
+            padding: 1rem 1.5rem;
+            background: #f9fafb;
+            border-radius: 0 0 0.75rem 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .ai-suggestions {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 1.5rem;
+        }
+        .ai-suggestions h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .suggestion-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.8125rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .suggestion-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .attachment-area {
+            padding: 0.75rem 1.5rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: none;
+        }
+        .attachment-area.active {
+            display: block;
+        }
+        .attachment-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            background: #f3f4f6;
+            border-radius: 0.375rem;
+            margin-bottom: 0.5rem;
+        }
+        .attachment-item i {
+            color: #6b7280;
+        }
+        .attachment-remove {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="logo-text">Aomail</span>
+                </div>
+            </div>
+            
+            <div class="compose-section">
+                <a href="aomail-demo.html" class="compose-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Inbox</span>
+                </a>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="aomail-demo.html" class="nav-link">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-ai-assistant.html" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-analytics.html" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-labels.html" class="nav-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-rules.html" class="nav-link">
+                            <i class="fas fa-filter"></i>
+                            <span>Rules</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-search.html" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="search-section">
+                    <h1 style="font-size: 1.5rem; font-weight: 600; color: #1f2937;">Compose Email</h1>
+                </div>
+                <div class="user-section">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/32x32/4F46E5/FFFFFF?text=U" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <div class="compose-container">
+                <div class="compose-form">
+                    <!-- Email Fields -->
+                    <div class="compose-fields">
+                        <div class="field-row">
+                            <label class="field-label">To:</label>
+                            <input type="email" class="field-input" placeholder="Enter recipient email addresses..." multiple>
+                        </div>
+                        <div class="field-row">
+                            <label class="field-label">Cc:</label>
+                            <input type="email" class="field-input" placeholder="Carbon copy recipients...">
+                        </div>
+                        <div class="field-row">
+                            <label class="field-label">Bcc:</label>
+                            <input type="email" class="field-input" placeholder="Blind carbon copy recipients...">
+                        </div>
+                        <div class="field-row">
+                            <label class="field-label">Subject:</label>
+                            <input type="text" class="field-input" placeholder="Enter email subject...">
+                        </div>
+                    </div>
+
+                    <!-- Attachments Area -->
+                    <div class="attachment-area" id="attachment-area">
+                        <h4 style="margin-bottom: 0.5rem; font-size: 0.875rem; color: #374151;">Attachments:</h4>
+                        <div class="attachment-item">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>project-report.pdf</span>
+                            <span style="color: #6b7280; font-size: 0.75rem;">(2.3 MB)</span>
+                            <button class="attachment-remove">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- AI Suggestions -->
+                    <div class="ai-suggestions">
+                        <h4>
+                            <i class="fas fa-robot"></i>
+                            AI Writing Suggestions
+                        </h4>
+                        <div class="suggestion-item" onclick="applySuggestion(this)">
+                            "I hope this email finds you well. I wanted to follow up on our previous discussion..."
+                        </div>
+                        <div class="suggestion-item" onclick="applySuggestion(this)">
+                            "Thank you for your time and consideration. I look forward to hearing from you soon."
+                        </div>
+                        <div class="suggestion-item" onclick="applySuggestion(this)">
+                            "Please let me know if you need any additional information or clarification."
+                        </div>
+                    </div>
+
+                    <!-- Editor -->
+                    <div class="compose-editor">
+                        <div class="editor-toolbar">
+                            <button class="editor-btn" title="Bold" onclick="formatText('bold')">
+                                <i class="fas fa-bold"></i>
+                            </button>
+                            <button class="editor-btn" title="Italic" onclick="formatText('italic')">
+                                <i class="fas fa-italic"></i>
+                            </button>
+                            <button class="editor-btn" title="Underline" onclick="formatText('underline')">
+                                <i class="fas fa-underline"></i>
+                            </button>
+                            <button class="editor-btn" title="Bullet List" onclick="formatText('insertUnorderedList')">
+                                <i class="fas fa-list-ul"></i>
+                            </button>
+                            <button class="editor-btn" title="Numbered List" onclick="formatText('insertOrderedList')">
+                                <i class="fas fa-list-ol"></i>
+                            </button>
+                            <button class="editor-btn" title="Link" onclick="insertLink()">
+                                <i class="fas fa-link"></i>
+                            </button>
+                            <button class="editor-btn ai-btn" title="AI Enhance" onclick="enhanceWithAI()">
+                                <i class="fas fa-magic"></i>
+                                AI Enhance
+                            </button>
+                        </div>
+                        <div class="editor-content">
+                            <div class="editor-textarea" contenteditable="true" placeholder="Write your email here...">
+                                
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="compose-actions">
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="action-btn primary" onclick="sendEmail()">
+                                <i class="fas fa-paper-plane"></i>
+                                Send
+                            </button>
+                            <button class="action-btn" onclick="saveDraft()">
+                                <i class="fas fa-save"></i>
+                                Save Draft
+                            </button>
+                            <button class="action-btn" onclick="toggleAttachments()">
+                                <i class="fas fa-paperclip"></i>
+                                Attach
+                            </button>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="action-btn ai-btn" onclick="generateWithAI()">
+                                <i class="fas fa-robot"></i>
+                                AI Generate
+                            </button>
+                            <button class="action-btn" onclick="discardEmail()">
+                                <i class="fas fa-trash"></i>
+                                Discard
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="aomail-script.js"></script>
+    <script>
+        // Compose-specific JavaScript
+        function applySuggestion(element) {
+            const editor = document.querySelector('.editor-textarea');
+            const suggestion = element.textContent.trim();
+            editor.innerHTML += suggestion + '<br><br>';
+            showNotification('Suggestion applied!', 'success');
+        }
+
+        function formatText(command) {
+            document.execCommand(command, false, null);
+            document.querySelector('.editor-textarea').focus();
+        }
+
+        function insertLink() {
+            const url = prompt('Enter URL:');
+            if (url) {
+                document.execCommand('createLink', false, url);
+            }
+        }
+
+        function enhanceWithAI() {
+            showNotification('AI is enhancing your text...', 'info');
+            setTimeout(() => {
+                showNotification('Text enhanced with AI suggestions!', 'success');
+            }, 2000);
+        }
+
+        function sendEmail() {
+            const to = document.querySelector('input[placeholder*="recipient"]').value;
+            const subject = document.querySelector('input[placeholder*="subject"]').value;
+            
+            if (!to || !subject) {
+                showNotification('Please fill in recipient and subject fields', 'error');
+                return;
+            }
+            
+            showNotification('Email sent successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = 'aomail-demo.html';
+            }, 1500);
+        }
+
+        function saveDraft() {
+            showNotification('Draft saved!', 'success');
+        }
+
+        function toggleAttachments() {
+            const attachmentArea = document.getElementById('attachment-area');
+            attachmentArea.classList.toggle('active');
+        }
+
+        function generateWithAI() {
+            showNotification('AI is generating email content...', 'info');
+            setTimeout(() => {
+                const editor = document.querySelector('.editor-textarea');
+                editor.innerHTML = `
+                    <p>Dear [Recipient],</p>
+                    <p>I hope this email finds you well. I wanted to reach out regarding our upcoming project collaboration.</p>
+                    <p>Based on our previous discussions, I believe we have a great opportunity to work together and achieve excellent results. I would like to schedule a meeting to discuss the next steps and timeline.</p>
+                    <p>Please let me know your availability for the coming week, and I'll send over a calendar invitation.</p>
+                    <p>Thank you for your time and consideration.</p>
+                    <p>Best regards,<br>John Doe</p>
+                `;
+                showNotification('AI-generated content added!', 'success');
+            }, 2500);
+        }
+
+        function discardEmail() {
+            if (confirm('Are you sure you want to discard this email?')) {
+                window.location.href = 'aomail-demo.html';
+            }
+        }
+
+        // Auto-save draft functionality
+        let autoSaveTimer;
+        document.querySelector('.editor-textarea').addEventListener('input', function() {
+            clearTimeout(autoSaveTimer);
+            autoSaveTimer = setTimeout(() => {
+                console.log('Auto-saving draft...');
+            }, 3000);
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'Enter':
+                        e.preventDefault();
+                        sendEmail();
+                        break;
+                    case 's':
+                        e.preventDefault();
+                        saveDraft();
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

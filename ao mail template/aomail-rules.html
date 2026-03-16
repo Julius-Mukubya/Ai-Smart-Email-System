@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rules - Aomail</title>
+    <link rel="stylesheet" href="aomail-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="logo-text">Aomail</span>
+                </div>
+            </div>
+            
+            <div class="compose-section">
+                <button class="compose-btn">
+                    <i class="fas fa-pen"></i>
+                    <span>New Email</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="aomail-demo.html" class="nav-link">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                            <span class="count">12</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-ai-assistant.html" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-analytics.html" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-labels.html" class="nav-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="aomail-rules.html" class="nav-link">
+                            <i class="fas fa-filter"></i>
+                            <span>Rules</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-search.html" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1><i class="fas fa-filter"></i> Email Rules</h1>
+                    <p>Automate your email management with smart rules</p>
+                </div>
+                <div class="page-actions">
+                    <button class="action-btn primary">
+                        <i class="fas fa-plus"></i>
+                        Create Rule
+                    </button>
+                </div>
+            </header>
+
+            <!-- Rules Content -->
+            <div class="analytics-content">
+                <!-- Rules Overview -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-filter"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Active Rules</h3>
+                            <p class="metric-value">12</p>
+                            <span class="metric-change positive">3 added this month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Emails Processed</h3>
+                            <p class="metric-value">2,341</p>
+                            <span class="metric-change positive">82% success rate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="metric-info">
+                            <h3>Time Saved</h3>
+                            <p class="metric-value">14.2h</p>
+                            <span class="metric-change positive">This month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rules List -->
+                <div class="ai-agents-section">
+                    <div class="section-header">
+                        <h3>Your Rules</h3>
+                        <div class="section-controls" style="display: flex; gap: 1rem; align-items: center;">
+                            <div class="search-box small">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search rules...">
+                            </div>
+                            <select class="sort-select">
+                                <option>Sort by Name</option>
+                                <option>Sort by Usage</option>
+                                <option>Sort by Date Created</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="agents-grid">
+                        <!-- Auto-Archive Marketing Rule -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #d1fae5;">
+                                    <i class="fas fa-archive" style="color: #059669;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Auto-Archive Marketing</h4>
+                                    <p>Automatically archive promotional emails</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    423 emails processed
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-check"></i>
+                                    94% accuracy
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-chart-bar"></i>
+                                    View Stats
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Priority Flagging Rule -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #fee2e2;">
+                                    <i class="fas fa-flag" style="color: #dc2626;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Priority Flagging</h4>
+                                    <p>Flag emails from important contacts</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    156 emails processed
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-check"></i>
+                                    98% accuracy
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-chart-bar"></i>
+                                    View Stats
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Auto-Reply Rule -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #dbeafe;">
+                                    <i class="fas fa-reply" style="color: #1e40af;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Out of Office Auto-Reply</h4>
+                                    <p>Send automatic replies when away</p>
+                                </div>
+                                <div class="agent-status inactive">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    0 emails processed
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-pause"></i>
+                                    Currently disabled
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-play"></i>
+                                    Enable
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Forward to Team Rule -->
+                        <div class="agent-card">
+                            <div class="agent-header">
+                                <div class="agent-avatar">
+                                    <i class="fas fa-share"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Forward to Team</h4>
+                                    <p>Forward support emails to team inbox</p>
+                                </div>
+                                <div class="agent-status active">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                            </div>
+                            <div class="agent-stats">
+                                <span class="agent-stat">
+                                    <i class="fas fa-envelope"></i>
+                                    89 emails processed
+                                </span>
+                                <span class="agent-stat">
+                                    <i class="fas fa-check"></i>
+                                    100% accuracy
+                                </span>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-edit"></i>
+                                    Edit
+                                </button>
+                                <button class="agent-action-btn">
+                                    <i class="fas fa-chart-bar"></i>
+                                    View Stats
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rule Templates -->
+                <div class="ai-agents-section">
+                    <div class="section-header">
+                        <h3>Rule Templates</h3>
+                        <p style="color: #6b7280; font-size: 0.875rem;">Quick start with pre-built rule templates</p>
+                    </div>
+
+                    <div class="agents-grid">
+                        <div class="agent-card" style="border: 2px dashed #d1d5db; background: #f9fafb;">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #f3f4f6;">
+                                    <i class="fas fa-spam" style="color: #6b7280;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Spam Filter</h4>
+                                    <p>Automatically move spam to junk folder</p>
+                                </div>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn primary" style="background: #4f46e5; color: white;">
+                                    <i class="fas fa-plus"></i>
+                                    Use Template
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="agent-card" style="border: 2px dashed #d1d5db; background: #f9fafb;">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #f3f4f6;">
+                                    <i class="fas fa-calendar" style="color: #6b7280;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>Meeting Scheduler</h4>
+                                    <p>Auto-add meeting invites to calendar</p>
+                                </div>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn primary" style="background: #4f46e5; color: white;">
+                                    <i class="fas fa-plus"></i>
+                                    Use Template
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="agent-card" style="border: 2px dashed #d1d5db; background: #f9fafb;">
+                            <div class="agent-header">
+                                <div class="agent-avatar" style="background: #f3f4f6;">
+                                    <i class="fas fa-bell" style="color: #6b7280;"></i>
+                                </div>
+                                <div class="agent-info">
+                                    <h4>VIP Notifications</h4>
+                                    <p>Get instant alerts for important senders</p>
+                                </div>
+                            </div>
+                            <div class="agent-actions">
+                                <button class="agent-action-btn primary" style="background: #4f46e5; color: white;">
+                                    <i class="fas fa-plus"></i>
+                                    Use Template
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="aomail-script.js"></script>
+</body>
+</html>

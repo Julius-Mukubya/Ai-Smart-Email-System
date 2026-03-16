@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - Aomail</title>
+    <link rel="stylesheet" href="aomail-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-envelope-open-text"></i>
+                    <span class="logo-text">Aomail</span>
+                </div>
+            </div>
+            
+            <div class="compose-section">
+                <button class="compose-btn">
+                    <i class="fas fa-pen"></i>
+                    <span>New Email</span>
+                </button>
+            </div>
+            
+            <div class="nav-section">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="aomail-demo.html" class="nav-link">
+                            <i class="fas fa-inbox"></i>
+                            <span>Inbox</span>
+                            <span class="count">12</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-ai-assistant.html" class="nav-link">
+                            <i class="fas fa-robot"></i>
+                            <span>AI Assistant</span>
+                        </a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="aomail-analytics.html" class="nav-link">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-labels.html" class="nav-link">
+                            <i class="fas fa-tags"></i>
+                            <span>Labels</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-rules.html" class="nav-link">
+                            <i class="fas fa-filter"></i>
+                            <span>Rules</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-search.html" class="nav-link">
+                            <i class="fas fa-search"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="aomail-settings.html" class="nav-link">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1><i class="fas fa-chart-bar"></i> Analytics Dashboard</h1>
+                    <p>Monitor your email patterns and AI performance</p>
+                </div>
+                <div class="user-section">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-avatar">
+                        <img src="https://via.placeholder.com/32x32/4F46E5/FFFFFF?text=U" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Analytics Tabs -->
+            <div class="analytics-tabs">
+                <button class="analytics-tab active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="analytics-tab" data-tab="aomail-data">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Aomail Data</span>
+                </button>
+                <button class="analytics-tab" data-tab="provider-data">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Provider Data</span>
+                </button>
+            </div>
+
+            <!-- Analytics Content -->
+            <div class="analytics-content">
+                <!-- Dashboard Tab -->
+                <div class="tab-content active" id="dashboard">
+                    <!-- Key Metrics -->
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Total Emails</h3>
+                                <p class="metric-value">2,847</p>
+                                <span class="metric-change positive">+12% from last month</span>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>AI Processed</h3>
+                                <p class="metric-value">2,654</p>
+                                <span class="metric-change positive">93.2% success rate</span>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Avg Response Time</h3>
+                                <p class="metric-value">2.4h</p>
+                                <span class="metric-change negative">+15min from last week</span>
+                            </div>
+                        </div>
+                        
+                        <div class="metric-card">
+                            <div class="metric-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="metric-info">
+                                <h3>Important Emails</h3>
+                                <p class="metric-value">342</p>
+                                <span class="metric-change neutral">12% of total</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-section">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Email Volume Over Time</h3>
+                                <div class="chart-controls">
+                                    <select class="chart-period">
+                                        <option>Last 7 days</option>
+                                        <option>Last 30 days</option>
+                                        <option>Last 3 months</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <canvas id="emailVolumeChart"></canvas>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Email Categories</h3>
+                            </div>
+                            <canvas id="categoriesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- AI Performance Section -->
+                    <div class="ai-performance-section">
+                        <h3>AI Performance Insights</h3>
+                        <div class="performance-grid">
+                            <div class="performance-card">
+                                <div class="performance-header">
+                                    <i class="fas fa-brain"></i>
+                                    <h4>Categorization Accuracy</h4>
+                                </div>
+                                <div class="performance-metric">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 94%"></div>
+                                    </div>
+                                    <span class="progress-text">94%</span>
+                                </div>
+                                <p class="performance-desc">AI correctly categorized 2,498 out of 2,654 emails</p>
+                            </div>
+                            
+                            <div class="performance-card">
+                                <div class="performance-header">
+                                    <i class="fas fa-magic"></i>
+                                    <h4>Auto-Reply Success</h4>
+                                </div>
+                                <div class="performance-metric">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 87%"></div>
+                                    </div>
+                                    <span class="progress-text">87%</span>
+                                </div>
+                                <p class="performance-desc">156 auto-replies sent, 136 were appropriate</p>
+                            </div>
+                            
+                            <div class="performance-card">
+                                <div class="performance-header">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <h4>Smart Suggestions</h4>
+                                </div>
+                                <div class="performance-metric">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 76%"></div>
+                                    </div>
+                                    <span class="progress-text">76%</span>
+                                </div>
+                                <p class="performance-desc">423 suggestions made, 321 were accepted</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aomail Data Tab -->
+                <div class="tab-content" id="aomail-data">
+                    <div class="data-section">
+                        <h3>Email Processing Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">Total Processed</div>
+                                <div class="stat-value">2,847</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Successfully Categorized</div>
+                                <div class="stat-value">2,654</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Failed Processing</div>
+                                <div class="stat-value">193</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">Manual Override</div>
+                                <div class="stat-value">47</div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="processingChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Provider Data Tab -->
+                <div class="tab-content" id="provider-data">
+                    <div class="provider-section">
+                        <h3>Email Provider Statistics</h3>
+                        <div class="provider-grid">
+                            <div class="provider-card">
+                                <div class="provider-header">
+                                    <i class="fab fa-google"></i>
+                                    <h4>Gmail</h4>
+                                </div>
+                                <div class="provider-stats">
+                                    <div class="provider-stat">
+                                        <span class="stat-label">Emails</span>
+                                        <span class="stat-value">1,847</span>
+                                    </div>
+                                    <div class="provider-stat">
+                                        <span class="stat-label">Success Rate</span>
+                                        <span class="stat-value">96%</span>
+                                    </div>
+                                    <div class="provider-stat">
+                                        <span class="stat-label">Avg Processing</span>
+                                        <span class="stat-value">1.2s</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="provider-card">
+                                <div class="provider-header">
+                                    <i class="fab fa-microsoft"></i>
+                                    <h4>Outlook</h4>
+                                </div>
+                                <div class="provider-stats">
+                                    <div class="provider-stat">
+                                        <span class="stat-label">Emails</span>
+                                        <span class="stat-value">1,000</span>
+                                    </div>
+                                    <div class="provider-stat">
+                                        <span class="stat-label">Success Rate</span>
+                                        <span class="stat-value">91%</span>
+                                    </div>
+                                    <div class="provider-stat">
+                                        <span class="stat-label">Avg Processing</span>
+                                        <span class="stat-value">1.8s</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="aomail-script.js"></script>
+    <script>
+        // Analytics specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeAnalytics();
+        });
+
+        function initializeAnalytics() {
+            // Tab switching
+            const tabs = document.querySelectorAll('.analytics-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.dataset.tab;
+                    
+                    // Update active tab
+                    tabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update active content
+                    tabContents.forEach(content => {
+                        content.classList.remove('active');
+                        if (content.id === targetTab) {
+                            content.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Initialize charts
+            initializeCharts();
+        }
+
+        function initializeCharts() {
+            // Email Volume Chart
+            const emailVolumeCtx = document.getElementById('emailVolumeChart').getContext('2d');
+            new Chart(emailVolumeCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Emails Received',
+                        data: [45, 67, 89, 123, 156, 78, 34],
+                        borderColor: '#4f46e5',
+                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+
+            // Categories Chart
+            const categoriesCtx = document.getElementById('categoriesChart').getContext('2d');
+            new Chart(categoriesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Important', 'Informative', 'Useless'],
+                    datasets: [{
+                        data: [342, 1654, 851],
+                        backgroundColor: ['#ef4444', '#10b981', '#6b7280']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            // Processing Chart
+            const processingCtx = document.getElementById('processingChart').getContext('2d');
+            new Chart(processingCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Processed',
+                        data: [654, 723, 689, 781],
+                        backgroundColor: '#4f46e5'
+                    }, {
+                        label: 'Failed',
+                        data: [23, 34, 28, 41],
+                        backgroundColor: '#ef4444'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
