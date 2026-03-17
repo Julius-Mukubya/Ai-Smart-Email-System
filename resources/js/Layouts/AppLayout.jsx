@@ -1,7 +1,47 @@
 import { Head } from '@inertiajs/react';
 import Button from '../Components/UI/Button';
+import SidebarItem from '../Components/UI/SidebarItem';
+import SearchBar from '../Components/UI/SearchBar';
+import NotificationBell from '../Components/UI/NotificationBell';
+import UserProfile from '../Components/UI/UserProfile';
+import Category from '../Components/UI/Category';
 
 export default function AppLayout({ children, title }) {
+    // Sample notifications data
+    const sampleNotifications = [
+        {
+            title: "New email from Sarah Johnson",
+            message: "Regarding the quarterly report meeting",
+            time: "2 minutes ago",
+            read: false
+        },
+        {
+            title: "AI Assistant completed analysis",
+            message: "Your inbox has been categorized",
+            time: "1 hour ago",
+            read: false
+        },
+        {
+            title: "Bulk email sent successfully",
+            message: "Campaign sent to 150 recipients",
+            time: "3 hours ago",
+            read: true
+        }
+    ];
+
+    const sampleUser = {
+        name: "John Doe",
+        email: "john.doe@aomail.com",
+        avatar: null
+    };
+
+    // Sample categories data
+    const categories = [
+        { id: 'all', name: 'All', icon: 'fas fa-inbox', count: 45 },
+        { id: 'read', name: 'Read', icon: 'fas fa-envelope-open', count: 33 },
+        { id: 'unread', name: 'Unread', icon: 'fas fa-envelope', count: 12 }
+    ];
+
     return (
         <>
             <Head title={title} />
@@ -31,46 +71,38 @@ export default function AppLayout({ children, title }) {
                     {/* Navigation Items */}
                     <nav className="flex-1 px-4">
                         <div className="space-y-1">
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-inbox" 
                                 text="Inbox" 
-                                variant="ghost"
-                                className="w-full justify-start"
+                                badge="12"
+                                isActive={true}
                                 onClick={() => console.log('Inbox clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-paper-plane" 
                                 text="Sent" 
-                                variant="ghost"
-                                className="w-full justify-start"
                                 onClick={() => console.log('Sent clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-file-alt" 
                                 text="Drafts" 
-                                variant="ghost"
-                                className="w-full justify-start"
+                                badge="3"
                                 onClick={() => console.log('Drafts clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-archive" 
                                 text="Archive" 
-                                variant="ghost"
-                                className="w-full justify-start"
                                 onClick={() => console.log('Archive clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-trash" 
                                 text="Trash" 
-                                variant="ghost"
-                                className="w-full justify-start"
                                 onClick={() => console.log('Trash clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-star" 
                                 text="Starred" 
-                                variant="ghost"
-                                className="w-full justify-start"
+                                badge="5"
                                 onClick={() => console.log('Starred clicked')}
                             />
                         </div>
@@ -80,39 +112,29 @@ export default function AppLayout({ children, title }) {
                         
                         {/* AI & Tools Section */}
                         <div className="space-y-1">
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-robot" 
                                 text="AI Assistant" 
-                                variant="ghost"
-                                className="w-full justify-start"
                                 onClick={() => console.log('AI Assistant clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-chart-bar" 
                                 text="Analytics" 
-                                variant="ghost"
-                                className="w-full justify-start"
                                 onClick={() => console.log('Analytics clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-users" 
                                 text="Bulk Messaging" 
-                                variant="ghost"
-                                className="w-full justify-start"
                                 onClick={() => console.log('Bulk Messaging clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-tags" 
                                 text="Email Categories" 
-                                variant="ghost"
-                                className="w-full justify-start"
                                 onClick={() => console.log('Email Categories clicked')}
                             />
-                            <Button 
+                            <SidebarItem 
                                 icon="fas fa-cog" 
                                 text="Settings" 
-                                variant="ghost"
-                                className="w-full justify-start"
                                 onClick={() => console.log('Settings clicked')}
                             />
                         </div>
@@ -122,13 +144,43 @@ export default function AppLayout({ children, title }) {
                 {/* Main Content Area */}
                 <div className="flex-1 flex flex-col">
                     {/* Header */}
-                    <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center">
-                        <div className="text-gray-600 font-medium">header</div>
+                    <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6">
+                        <div className="flex-1 max-w-2xl">
+                            <SearchBar 
+                                placeholder="Search emails, contacts, or use AI..."
+                                onSearch={(query) => console.log('Search:', query)}
+                                onAISearch={(query) => console.log('AI Search:', query)}
+                            />
+                        </div>
+                        
+                        <div className="flex items-center gap-4">
+                            <NotificationBell 
+                                count={2}
+                                notifications={sampleNotifications}
+                                onNotificationClick={(notification) => console.log('Notification clicked:', notification)}
+                                onMarkAllRead={() => console.log('Mark all read')}
+                            />
+                            <UserProfile 
+                                user={sampleUser}
+                                onProfileClick={() => console.log('Profile clicked')}
+                                onSettingsClick={() => console.log('Settings clicked')}
+                                onLogoutClick={() => console.log('Logout clicked')}
+                            />
+                        </div>
                     </div>
 
                     {/* Categories */}
-                    <div className="h-12 bg-white border-b border-gray-200 flex items-center justify-center">
-                        <div className="text-gray-600 font-medium">categories</div>
+                    <div className="h-16 bg-white border-b border-gray-200 flex items-center px-6 gap-4">
+                        {categories.map((category) => (
+                            <Category
+                                key={category.id}
+                                icon={category.icon}
+                                name={category.name}
+                                count={category.count}
+                                isActive={category.id === 'all'}
+                                onClick={() => console.log('Category clicked:', category.name)}
+                            />
+                        ))}
                     </div>
 
                     {/* Email Content Area */}
