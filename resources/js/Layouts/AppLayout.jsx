@@ -1,12 +1,34 @@
 import { Head } from '@inertiajs/react';
+import React from 'react';
 import Button from '../Components/UI/Button';
 import SidebarItem from '../Components/UI/SidebarItem';
 import SearchBar from '../Components/UI/SearchBar';
 import NotificationBell from '../Components/UI/NotificationBell';
 import UserProfile from '../Components/UI/UserProfile';
 import Category from '../Components/UI/Category';
+import EmailList from '../Components/Email/EmailList';
 
 export default function AppLayout({ children, title }) {
+    const [selectedEmails, setSelectedEmails] = React.useState([]);
+    const [selectAll, setSelectAll] = React.useState(false);
+
+    const handleEmailSelect = (email, isSelected) => {
+        if (isSelected) {
+            setSelectedEmails(prev => [...prev, email.id]);
+        } else {
+            setSelectedEmails(prev => prev.filter(id => id !== email.id));
+        }
+    };
+
+    const handleSelectAll = (checked) => {
+        setSelectAll(checked);
+        if (checked) {
+            // Select all email IDs (1-5 based on sample data)
+            setSelectedEmails([1, 2, 3, 4, 5]);
+        } else {
+            setSelectedEmails([]);
+        }
+    };
     // Sample notifications data
     const sampleNotifications = [
         {
@@ -170,7 +192,7 @@ export default function AppLayout({ children, title }) {
                     </div>
 
                     {/* Categories */}
-                    <div className="h-16 bg-white border-b border-gray-200 flex items-center px-6 gap-4">
+                    <div className="h-12 bg-white border-b border-gray-200 flex items-center px-6 gap-4">
                         {categories.map((category) => (
                             <Category
                                 key={category.id}
@@ -188,11 +210,73 @@ export default function AppLayout({ children, title }) {
                         {/* Email List Section */}
                         <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
                             {/* Email List Header */}
-                            <div className="h-12 border-b border-gray-200 flex items-center justify-center">
-                                <div className="text-gray-600 font-medium">email list header</div>
+                            <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
+                                <div className="flex items-center gap-3">
+                                    {/* Select All Checkbox */}
+                                    <input 
+                                        type="checkbox" 
+                                        checked={selectAll}
+                                        className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                                        onChange={(e) => handleSelectAll(e.target.checked)}
+                                    />
+                                    
+                                    {/* Refresh Button */}
+                                    <button 
+                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                        onClick={() => console.log('Refresh clicked')}
+                                        title="Refresh"
+                                    >
+                                        <i className="fas fa-sync-alt text-sm"></i>
+                                    </button>
+                                </div>
+                                
+                                <div className="flex items-center gap-2">
+                                    {/* Archive Button */}
+                                    <button 
+                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                        onClick={() => console.log('Archive clicked')}
+                                        title="Archive"
+                                    >
+                                        <i className="fas fa-archive text-sm"></i>
+                                    </button>
+                                    
+                                    {/* Delete Button */}
+                                    <button 
+                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                        onClick={() => console.log('Delete clicked')}
+                                        title="Delete"
+                                    >
+                                        <i className="fas fa-trash text-sm"></i>
+                                    </button>
+                                    
+                                    {/* Mark as Read Button */}
+                                    <button 
+                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                        onClick={() => console.log('Mark as read clicked')}
+                                        title="Mark as Read"
+                                    >
+                                        <i className="fas fa-envelope-open text-sm"></i>
+                                    </button>
+                                    
+                                    {/* More Actions Dropdown */}
+                                    <button 
+                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                        onClick={() => console.log('More actions clicked')}
+                                        title="More Actions"
+                                    >
+                                        <i className="fas fa-ellipsis-v text-sm"></i>
+                                    </button>
+                                </div>
                             </div>
                             {/* Email List Content */}
-                            <div className="flex-1"></div>
+                            <div className="flex-1 overflow-y-auto">
+                                <EmailList 
+                                    selectedEmails={selectedEmails}
+                                    onEmailSelect={handleEmailSelect}
+                                    onEmailClick={(email) => console.log('Email clicked:', email.subject)}
+                                    activeEmailId={null}
+                                />
+                            </div>
                         </div>
 
                         {/* Email Viewer Section */}
@@ -201,6 +285,10 @@ export default function AppLayout({ children, title }) {
                             <div className="h-12 border-b border-gray-200 flex items-center justify-center">
                                 <div className="text-gray-600 font-medium">email view header</div>
                             </div>
+                            
+                            {/* Small Empty Row */}
+                            <div className="h-12 border-b border-gray-200"></div>
+                            
                             {/* Email View Content */}
                             <div className="flex-1 flex items-center justify-center">
                                 {children}
