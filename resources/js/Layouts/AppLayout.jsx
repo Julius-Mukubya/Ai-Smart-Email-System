@@ -18,9 +18,33 @@ export default function AppLayout({ children, title }) {
 
     const handleEmailSelect = (email, isSelected) => {
         if (isSelected) {
-            setSelectedEmails(prev => [...prev, email.id]);
+            // Add to selection
+            setSelectedEmails(prev => {
+                if (prev.includes(email.id)) return prev; // Already selected
+                return [...prev, email.id];
+            });
+            // Add email to open tabs if not already open
+            setOpenEmails(prev => {
+                if (prev.find(openEmail => openEmail.id === email.id)) return prev; // Already open
+                const newTabs = [...prev, email];
+                // Set as active if it's the first tab
+                if (prev.length === 0) {
+                    setActiveEmailId(email.id);
+                }
+                return newTabs;
+            });
         } else {
+            // Remove from selection
             setSelectedEmails(prev => prev.filter(id => id !== email.id));
+            // Remove email tab
+            setOpenEmails(prev => {
+                const filtered = prev.filter(openEmail => openEmail.id !== email.id);
+                // If closing the active tab, set active to the first remaining tab or null
+                if (activeEmailId === email.id) {
+                    setActiveEmailId(filtered.length > 0 ? filtered[0].id : null);
+                }
+                return filtered;
+            });
         }
     };
 
@@ -28,18 +52,39 @@ export default function AppLayout({ children, title }) {
         setSelectAll(checked);
         if (checked) {
             // Select all email IDs (1-5 based on sample data)
-            setSelectedEmails([1, 2, 3, 4, 5]);
+            const allEmailIds = [1, 2, 3, 4, 5];
+            setSelectedEmails(allEmailIds);
+            // Add all emails to tabs (get from EmailList sample data)
+            const sampleEmails = [
+                { id: 1, sender: { name: 'Sarah Johnson', email: 'sarah@company.com', avatar: null }, subject: 'Quarterly Report Meeting', preview: 'Hi team, I wanted to schedule our quarterly report meeting for next week. Please let me know your availability...', time: '2 min ago', isRead: false, isStarred: true, hasAttachment: true },
+                { id: 2, sender: { name: 'Marketing Team', email: 'marketing@company.com', avatar: null }, subject: 'New Campaign Results', preview: 'The latest email campaign has shown excellent results with a 25% open rate and 8% click-through rate...', time: '1 hour ago', isRead: false, isStarred: false, hasAttachment: false },
+                { id: 3, sender: { name: 'John Smith', email: 'john@client.com', avatar: null }, subject: 'Project Update', preview: 'I wanted to give you a quick update on the project progress. We are currently ahead of schedule...', time: '3 hours ago', isRead: true, isStarred: false, hasAttachment: false },
+                { id: 4, sender: { name: 'AI Assistant', email: 'ai@aomail.com', avatar: null }, subject: 'Daily Email Summary', preview: 'Here is your daily email summary: 12 new emails, 3 important messages, 2 meeting requests...', time: '6 hours ago', isRead: true, isStarred: true, hasAttachment: false },
+                { id: 5, sender: { name: 'Support Team', email: 'support@service.com', avatar: null }, subject: 'Ticket #12345 Resolved', preview: 'Your support ticket has been resolved. Thank you for your patience while we worked on this issue...', time: '1 day ago', isRead: true, isStarred: false, hasAttachment: false }
+            ];
+            setOpenEmails(sampleEmails);
+            setActiveEmailId(1); // Set first email as active
         } else {
             setSelectedEmails([]);
+            setOpenEmails([]);
+            setActiveEmailId(null);
         }
     };
 
     const handleEmailClick = (email) => {
+        // Add email to selection if not already selected
+        setSelectedEmails(prev => {
+            if (prev.includes(email.id)) return prev; // Already selected
+            return [...prev, email.id];
+        });
+        
         // Add email to open tabs if not already open
-        if (!openEmails.find(openEmail => openEmail.id === email.id)) {
-            setOpenEmails(prev => [...prev, email]);
-        }
-        // Set as active email
+        setOpenEmails(prev => {
+            if (prev.find(openEmail => openEmail.id === email.id)) return prev; // Already open
+            return [...prev, email];
+        });
+        
+        // Set as active email (always do this when clicking)
         setActiveEmailId(email.id);
     };
 
@@ -48,7 +93,10 @@ export default function AppLayout({ children, title }) {
     };
 
     const handleTabClose = (email) => {
+        // Remove from open tabs
         setOpenEmails(prev => prev.filter(openEmail => openEmail.id !== email.id));
+        // Remove from selection
+        setSelectedEmails(prev => prev.filter(id => id !== email.id));
         // If closing the active tab, set active to the first remaining tab or null
         if (activeEmailId === email.id) {
             const remainingEmails = openEmails.filter(openEmail => openEmail.id !== email.id);
@@ -269,6 +317,15 @@ export default function AppLayout({ children, title }) {
                                         <i className="fas fa-archive text-sm"></i>
                                     </button>
                                     
+                                    {/* Report Spam Button */}
+                                    <button 
+                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                        onClick={() => console.log('Report spam clicked')}
+                                        title="Report Spam"
+                                    >
+                                        <i className="fas fa-exclamation-triangle text-sm"></i>
+                                    </button>
+                                    
                                     {/* Delete Button */}
                                     <button 
                                         className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
@@ -350,24 +407,31 @@ export default function AppLayout({ children, title }) {
                                         <div className="border-l border-gray-300 h-5 mx-3"></div>
                                         <button
                                             onClick={() => console.log('Archive:', activeEmail.subject)}
-                                            className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded h-8 w-8 flex items-center justify-center"
+                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
                                             title="Archive"
                                         >
-                                            <i className="fas fa-archive text-xs"></i>
+                                            <i className="fas fa-archive text-sm"></i>
+                                        </button>
+                                        <button
+                                            onClick={() => console.log('Report spam:', activeEmail.subject)}
+                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                            title="Report Spam"
+                                        >
+                                            <i className="fas fa-exclamation-triangle text-sm"></i>
                                         </button>
                                         <button
                                             onClick={() => console.log('Delete:', activeEmail.subject)}
-                                            className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded h-8 w-8 flex items-center justify-center"
+                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
                                             title="Delete"
                                         >
-                                            <i className="fas fa-trash text-xs"></i>
+                                            <i className="fas fa-trash text-sm"></i>
                                         </button>
                                         <button
-                                            onClick={() => console.log('Mark as spam:', activeEmail.subject)}
-                                            className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded h-8 w-8 flex items-center justify-center"
-                                            title="Mark as Spam"
+                                            onClick={() => console.log('Mark as', activeEmail.isRead ? 'unread' : 'read', ':', activeEmail.subject)}
+                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                            title={activeEmail.isRead ? 'Mark as Unread' : 'Mark as Read'}
                                         >
-                                            <i className="fas fa-exclamation-triangle text-xs"></i>
+                                            <i className={`fas ${activeEmail.isRead ? 'fa-envelope' : 'fa-envelope-open'} text-sm`}></i>
                                         </button>
                                     </div>
                                 )}
