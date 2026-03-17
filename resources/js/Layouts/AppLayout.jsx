@@ -1,43 +1,82 @@
 import { Head } from '@inertiajs/react';
+import Button from '../Components/UI/Button';
 
 export default function AppLayout({ children, title }) {
     return (
-        <div className="min-h-screen bg-gray-50">
+        <>
             <Head title={title} />
-            
-            {/* Navigation */}
-            <nav className="bg-white shadow-sm border-b border-gray-200">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex justify-between h-16">
-                        <div className="flex items-center">
-                            <div className="flex-shrink-0 flex items-center">
-                                <i className="fas fa-envelope-open-text text-2xl text-indigo-600 mr-2"></i>
-                                <span className="text-xl font-bold text-gray-900">Aomail</span>
-                            </div>
+            <div className="flex h-screen bg-gray-50">
+                {/* Sidebar */}
+                <div className="w-60 bg-white border-r border-gray-200 flex flex-col">
+                    {/* Logo Section */}
+                    <div className="p-4 border-b border-gray-200">
+                        <div className="flex items-center gap-3">
+                            <i className="fas fa-envelope-open-text text-2xl text-indigo-600"></i>
+                            <span className="text-xl font-bold text-gray-900">Aomail</span>
                         </div>
-                        
-                        <div className="flex items-center space-x-4">
-                            <button className="relative p-2 text-gray-400 hover:text-gray-500">
-                                <i className="fas fa-bell"></i>
-                                <span className="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-400 ring-2 ring-white"></span>
-                            </button>
-                            
-                            <div className="flex items-center space-x-2">
-                                <img 
-                                    className="h-8 w-8 rounded-full" 
-                                    src="https://via.placeholder.com/32x32/4F46E5/FFFFFF?text=U" 
-                                    alt="User" 
-                                />
+                    </div>
+                    
+                    {/* New Email Button */}
+                    <div className="p-4">
+                        <Button 
+                            icon="fas fa-pen" 
+                            text="New Email" 
+                            variant="primary"
+                            size="lg"
+                            className="w-full"
+                            onClick={() => console.log('New Email clicked')}
+                        />
+                    </div>
+                    
+                    <div className="flex-1"></div>
+                </div>
+
+                {/* Main Content Area */}
+                <div className="flex-1 flex flex-col">
+                    {/* Header */}
+                    <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-center">
+                        <div className="text-gray-600 font-medium">header</div>
+                    </div>
+
+                    {/* Categories */}
+                    <div className="h-12 bg-white border-b border-gray-200 flex items-center justify-center">
+                        <div className="text-gray-600 font-medium">categories</div>
+                    </div>
+
+                    {/* Email Content Area */}
+                    <div className="flex-1 flex">
+                        {/* Email List Section */}
+                        <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
+                            {/* Email List Header */}
+                            <div className="h-12 border-b border-gray-200 flex items-center justify-center">
+                                <div className="text-gray-600 font-medium">email list header</div>
+                            </div>
+                            {/* Email List Content */}
+                            <div className="flex-1"></div>
+                        </div>
+
+                        {/* Email Viewer Section */}
+                        <div className="flex-1 bg-white flex flex-col">
+                            {/* Email View Header */}
+                            <div className="h-12 border-b border-gray-200 flex items-center justify-center">
+                                <div className="text-gray-600 font-medium">email view header</div>
+                            </div>
+                            {/* Email View Content */}
+                            <div className="flex-1 flex items-center justify-center">
+                                {children}
                             </div>
                         </div>
                     </div>
                 </div>
-            </nav>
 
-            {/* Main Content */}
-            <main>
-                {children}
-            </main>
-        </div>
+                {/* AI Assistant Section */}
+                <div className="w-80 bg-white border-l border-gray-200 flex flex-col">
+                    <div className="p-4 border-b border-gray-200">
+                        <div className="text-center text-gray-600 font-medium">ai assistant section</div>
+                    </div>
+                    <div className="flex-1"></div>
+                </div>
+            </div>
+        </>
     );
 }
