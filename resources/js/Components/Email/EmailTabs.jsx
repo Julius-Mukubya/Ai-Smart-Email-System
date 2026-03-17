@@ -29,8 +29,14 @@ const EmailTabs = ({
     }
 
     return (
-        <div className={`h-12 border-b border-gray-200 flex items-center ${className}`}>
-            <div className="flex overflow-x-auto">
+        <div 
+            className={`h-12 border-b border-gray-200 ${className}`}
+            style={{ width: '100%', maxWidth: '100%', overflow: 'hidden' }}
+        >
+            <div 
+                className="flex overflow-x-auto scrollbar-hide h-full"
+                style={{ width: '100%', maxWidth: '100%' }}
+            >
                 {openEmails.map((email) => {
                     const isActive = activeEmailId === email.id;
                     return (
@@ -38,16 +44,25 @@ const EmailTabs = ({
                             key={email.id}
                             onClick={() => handleTabClick(email)}
                             className={`
-                                flex items-center gap-2 px-4 py-2 cursor-pointer border-r border-gray-200 
-                                min-w-0 max-w-xs transition-colors duration-150
+                                flex items-center gap-2 px-3 py-2 cursor-pointer border-r border-gray-200 
+                                transition-colors duration-150 flex-shrink-0
                                 ${isActive 
                                     ? 'bg-indigo-50 text-indigo-700 border-b-2 border-indigo-600' 
                                     : 'bg-white hover:bg-gray-50 text-gray-700'
                                 }
                             `}
+                            style={{ 
+                                minWidth: openEmails.length > 4 ? '120px' : '160px',
+                                maxWidth: openEmails.length > 4 ? '120px' : '160px'
+                            }}
                         >
                             {/* Email Subject (truncated) */}
-                            <span className="truncate text-sm font-medium">
+                            <span 
+                                className="truncate text-sm font-medium flex-1"
+                                style={{ 
+                                    maxWidth: openEmails.length > 4 ? '60px' : '100px'
+                                }}
+                            >
                                 {email.subject}
                             </span>
                             

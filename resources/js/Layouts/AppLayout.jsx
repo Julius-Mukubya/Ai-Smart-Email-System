@@ -9,6 +9,7 @@ import Category from '../Components/UI/Category';
 import EmailList from '../Components/Email/EmailList';
 import EmailTabs from '../Components/Email/EmailTabs';
 import EmailViewer from '../Components/Email/EmailViewer';
+import AIPanel from '../Components/AI/AIPanel';
 
 export default function AppLayout({ children, title }) {
     const [selectedEmails, setSelectedEmails] = React.useState([]);
@@ -144,7 +145,7 @@ export default function AppLayout({ children, title }) {
     return (
         <>
             <Head title={title} />
-            <div className="flex h-screen bg-gray-50">
+            <div className="flex h-screen bg-gray-50 w-screen overflow-hidden">
                 {/* Sidebar */}
                 <div className="w-60 bg-white border-r border-gray-200 flex flex-col">
                     {/* Logo Section */}
@@ -283,7 +284,7 @@ export default function AppLayout({ children, title }) {
                     </div>
 
                     {/* Email Content Area */}
-                    <div className="flex-1 flex">
+                    <div className="flex-1 flex overflow-hidden">
                         {/* Email List Section */}
                         <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
                             {/* Email List Header */}
@@ -366,7 +367,7 @@ export default function AppLayout({ children, title }) {
                         </div>
 
                         {/* Email Viewer Section */}
-                        <div className="flex-1 bg-white flex flex-col">
+                        <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden">
                             {/* Email View Header */}
                             <div className="h-12 border-b border-gray-200 flex items-center justify-end px-6">
                                 {/* Action Buttons */}
@@ -454,12 +455,10 @@ export default function AppLayout({ children, title }) {
                 </div>
 
                 {/* AI Assistant Section */}
-                <div className="w-80 bg-white border-l border-gray-200 flex flex-col">
-                    <div className="p-4 border-b border-gray-200">
-                        <div className="text-center text-gray-600 font-medium">ai assistant section</div>
-                    </div>
-                    <div className="flex-1"></div>
-                </div>
+                <AIPanel 
+                    activeEmail={activeEmail}
+                    onToggle={() => console.log('Toggle AI Panel')}
+                />
             </div>
         </>
     );
