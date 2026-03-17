@@ -7,10 +7,14 @@ import NotificationBell from '../Components/UI/NotificationBell';
 import UserProfile from '../Components/UI/UserProfile';
 import Category from '../Components/UI/Category';
 import EmailList from '../Components/Email/EmailList';
+import EmailTabs from '../Components/Email/EmailTabs';
+import EmailViewer from '../Components/Email/EmailViewer';
 
 export default function AppLayout({ children, title }) {
     const [selectedEmails, setSelectedEmails] = React.useState([]);
     const [selectAll, setSelectAll] = React.useState(false);
+    const [openEmails, setOpenEmails] = React.useState([]);
+    const [activeEmailId, setActiveEmailId] = React.useState(null);
 
     const handleEmailSelect = (email, isSelected) => {
         if (isSelected) {
@@ -29,6 +33,31 @@ export default function AppLayout({ children, title }) {
             setSelectedEmails([]);
         }
     };
+
+    const handleEmailClick = (email) => {
+        // Add email to open tabs if not already open
+        if (!openEmails.find(openEmail => openEmail.id === email.id)) {
+            setOpenEmails(prev => [...prev, email]);
+        }
+        // Set as active email
+        setActiveEmailId(email.id);
+    };
+
+    const handleTabClick = (email) => {
+        setActiveEmailId(email.id);
+    };
+
+    const handleTabClose = (email) => {
+        setOpenEmails(prev => prev.filter(openEmail => openEmail.id !== email.id));
+        // If closing the active tab, set active to the first remaining tab or null
+        if (activeEmailId === email.id) {
+            const remainingEmails = openEmails.filter(openEmail => openEmail.id !== email.id);
+            setActiveEmailId(remainingEmails.length > 0 ? remainingEmails[0].id : null);
+        }
+    };
+
+    // Get the currently active email
+    const activeEmail = openEmails.find(email => email.id === activeEmailId) || null;
     // Sample notifications data
     const sampleNotifications = [
         {
@@ -273,8 +302,8 @@ export default function AppLayout({ children, title }) {
                                 <EmailList 
                                     selectedEmails={selectedEmails}
                                     onEmailSelect={handleEmailSelect}
-                                    onEmailClick={(email) => console.log('Email clicked:', email.subject)}
-                                    activeEmailId={null}
+                                    onEmailClick={handleEmailClick}
+                                    activeEmailId={activeEmailId}
                                 />
                             </div>
                         </div>
@@ -282,17 +311,80 @@ export default function AppLayout({ children, title }) {
                         {/* Email Viewer Section */}
                         <div className="flex-1 bg-white flex flex-col">
                             {/* Email View Header */}
-                            <div className="h-12 border-b border-gray-200 flex items-center justify-center">
-                                <div className="text-gray-600 font-medium">email view header</div>
+                            <div className="h-12 border-b border-gray-200 flex items-center justify-end px-6">
+                                {/* Action Buttons */}
+                                {activeEmail && (
+                                    <div className="flex items-center gap-3">
+                                        <button
+                                            onClick={() => console.log('Reply to:', activeEmail.subject)}
+                                            className="px-3 py-1.5 text-xs bg-indigo-600 text-white rounded hover:bg-indigo-700 transition-colors duration-200 flex items-center gap-1.5 h-8 whitespace-nowrap"
+                                            title="Reply"
+                                        >
+                                            <i className="fas fa-reply text-xs"></i>
+                                            Reply
+                                        </button>
+                                        <button
+                                            onClick={() => console.log('Reply All to:', activeEmail.subject)}
+                                            className="px-3 py-1.5 text-xs text-gray-600 border border-gray-300 rounded hover:bg-gray-50 transition-colors duration-200 flex items-center gap-1.5 h-8 whitespace-nowrap"
+                                            title="Reply All"
+                                        >
+                                            <i className="fas fa-reply-all text-xs"></i>
+                                            Reply All
+                                        </button>
+                                        <button
+                                            onClick={() => console.log('Forward:', activeEmail.subject)}
+                                            className="px-3 py-1.5 text-xs text-gray-600 border border-gray-300 rounded hover:bg-gray-50 transition-colors duration-200 flex items-center gap-1.5 h-8 whitespace-nowrap"
+                                            title="Forward"
+                                        >
+                                            <i className="fas fa-share text-xs"></i>
+                                            Forward
+                                        </button>
+                                        <button
+                                            onClick={() => console.log('AI Reply to:', activeEmail.subject)}
+                                            className="px-3 py-1.5 text-xs bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded hover:from-purple-600 hover:to-indigo-700 transition-all duration-200 flex items-center gap-1.5 h-8 whitespace-nowrap"
+                                            title="AI Reply"
+                                        >
+                                            <i className="fas fa-magic-wand-sparkles text-xs"></i>
+                                            AI Reply
+                                        </button>
+                                        <div className="border-l border-gray-300 h-5 mx-3"></div>
+                                        <button
+                                            onClick={() => console.log('Archive:', activeEmail.subject)}
+                                            className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded h-8 w-8 flex items-center justify-center"
+                                            title="Archive"
+                                        >
+                                            <i className="fas fa-archive text-xs"></i>
+                                        </button>
+                                        <button
+                                            onClick={() => console.log('Delete:', activeEmail.subject)}
+                                            className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded h-8 w-8 flex items-center justify-center"
+                                            title="Delete"
+                                        >
+                                            <i className="fas fa-trash text-xs"></i>
+                                        </button>
+                                        <button
+                                            onClick={() => console.log('Mark as spam:', activeEmail.subject)}
+                                            className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded h-8 w-8 flex items-center justify-center"
+                                            title="Mark as Spam"
+                                        >
+                                            <i className="fas fa-exclamation-triangle text-xs"></i>
+                                        </button>
+                                    </div>
+                                )}
                             </div>
                             
-                            {/* Small Empty Row */}
-                            <div className="h-12 border-b border-gray-200"></div>
+                            {/* Email Tabs */}
+                            <EmailTabs 
+                                openEmails={openEmails}
+                                activeEmailId={activeEmailId}
+                                onTabClick={handleTabClick}
+                                onTabClose={handleTabClose}
+                            />
                             
-                            {/* Email View Content */}
-                            <div className="flex-1 flex items-center justify-center">
-                                {children}
-                            </div>
+                            {/* Email Content */}
+                            <EmailViewer 
+                                email={activeEmail}
+                            />
                         </div>
                     </div>
                 </div>
