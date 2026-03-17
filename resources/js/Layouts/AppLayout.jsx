@@ -284,140 +284,227 @@ export default function AppLayout({ children, title }) {
 
                     {/* Email Content Area */}
                     <div className="flex-1 flex overflow-hidden">
-                        {/* Email List Section */}
-                        <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
-                            {/* Email List Header */}
-                            <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
-                                <div className="flex items-center gap-3">
-                                    {/* Select All Checkbox */}
-                                    <input 
-                                        type="checkbox" 
-                                        checked={selectAll}
-                                        className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
-                                        onChange={(e) => handleSelectAll(e.target.checked)}
-                                    />
-                                    
-                                    {/* Refresh Button */}
-                                    <button 
-                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                        onClick={() => console.log('Refresh clicked')}
-                                        title="Refresh"
-                                    >
-                                        <i className="fas fa-sync-alt text-sm"></i>
-                                    </button>
-                                </div>
-                                
-                                <div className="flex items-center gap-2">
-                                    {/* Archive Button */}
-                                    <button 
-                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                        onClick={() => console.log('Archive clicked')}
-                                        title="Archive"
-                                    >
-                                        <i className="fas fa-archive text-sm"></i>
-                                    </button>
-                                    
-                                    {/* Report Spam Button */}
-                                    <button 
-                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                        onClick={() => console.log('Report spam clicked')}
-                                        title="Report Spam"
-                                    >
-                                        <i className="fas fa-exclamation-triangle text-sm"></i>
-                                    </button>
-                                    
-                                    {/* Delete Button */}
-                                    <button 
-                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                        onClick={() => console.log('Delete clicked')}
-                                        title="Delete"
-                                    >
-                                        <i className="fas fa-trash text-sm"></i>
-                                    </button>
-                                    
-                                    {/* Mark as Read Button */}
-                                    <button 
-                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                        onClick={() => console.log('Mark as read clicked')}
-                                        title="Mark as Read"
-                                    >
-                                        <i className="fas fa-envelope-open text-sm"></i>
-                                    </button>
-                                    
-                                    {/* More Actions Dropdown */}
-                                    <button 
-                                        className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                        onClick={() => console.log('More actions clicked')}
-                                        title="More Actions"
-                                    >
-                                        <i className="fas fa-ellipsis-v text-sm"></i>
-                                    </button>
-                                </div>
-                            </div>
-                            {/* Email List Content */}
-                            <div className="flex-1 overflow-y-auto">
-                                <EmailList 
-                                    selectedEmails={selectedEmails}
-                                    onEmailSelect={handleEmailSelect}
-                                    onEmailClick={handleEmailClick}
-                                    activeEmailId={activeEmailId}
-                                />
-                            </div>
-                        </div>
-
-                        {/* Email Viewer Section */}
-                        <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden h-full">
-                            {/* Email View Header */}
-                            <div className="h-12 border-b border-gray-200 flex items-center justify-end px-6 flex-shrink-0">
-                                {/* Action Buttons */}
-                                {activeEmail && (
-                                    <div className="flex items-center gap-2">
-                                        <button
-                                            onClick={() => console.log('Archive:', activeEmail.subject)}
+                        {/* Conditional Layout based on email selection */}
+                        {!activeEmail ? (
+                            /* Full Width Email List when no email selected */
+                            <div className="flex-1 bg-white flex flex-col">
+                                {/* Email List Header */}
+                                <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
+                                    <div className="flex items-center gap-3">
+                                        {/* Select All Checkbox */}
+                                        <input 
+                                            type="checkbox" 
+                                            checked={selectAll}
+                                            className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                                            onChange={(e) => handleSelectAll(e.target.checked)}
+                                        />
+                                        
+                                        {/* Refresh Button */}
+                                        <button 
                                             className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                            onClick={() => console.log('Refresh clicked')}
+                                            title="Refresh"
+                                        >
+                                            <i className="fas fa-sync-alt text-sm"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <div className="flex items-center gap-2">
+                                        {/* Archive Button */}
+                                        <button 
+                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                            onClick={() => console.log('Archive clicked')}
                                             title="Archive"
                                         >
                                             <i className="fas fa-archive text-sm"></i>
                                         </button>
-                                        <button
-                                            onClick={() => console.log('Report spam:', activeEmail.subject)}
+                                        
+                                        {/* Report Spam Button */}
+                                        <button 
                                             className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                            onClick={() => console.log('Report spam clicked')}
                                             title="Report Spam"
                                         >
                                             <i className="fas fa-exclamation-triangle text-sm"></i>
                                         </button>
-                                        <button
-                                            onClick={() => console.log('Delete:', activeEmail.subject)}
+                                        
+                                        {/* Delete Button */}
+                                        <button 
                                             className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                            onClick={() => console.log('Delete clicked')}
                                             title="Delete"
                                         >
                                             <i className="fas fa-trash text-sm"></i>
                                         </button>
-                                        <button
-                                            onClick={() => console.log('Mark as', activeEmail.isRead ? 'unread' : 'read', ':', activeEmail.subject)}
+                                        
+                                        {/* Mark as Read Button */}
+                                        <button 
                                             className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                            title={activeEmail.isRead ? 'Mark as Unread' : 'Mark as Read'}
+                                            onClick={() => console.log('Mark as read clicked')}
+                                            title="Mark as Read"
                                         >
-                                            <i className={`fas ${activeEmail.isRead ? 'fa-envelope' : 'fa-envelope-open'} text-sm`}></i>
+                                            <i className="fas fa-envelope-open text-sm"></i>
+                                        </button>
+                                        
+                                        {/* More Actions Dropdown */}
+                                        <button 
+                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                            onClick={() => console.log('More actions clicked')}
+                                            title="More Actions"
+                                        >
+                                            <i className="fas fa-ellipsis-v text-sm"></i>
                                         </button>
                                     </div>
-                                )}
+                                </div>
+                                {/* Full Width Email List Content */}
+                                <div className="flex-1 overflow-y-auto">
+                                    <EmailList 
+                                        selectedEmails={selectedEmails}
+                                        onEmailSelect={handleEmailSelect}
+                                        onEmailClick={handleEmailClick}
+                                        activeEmailId={activeEmailId}
+                                    />
+                                </div>
                             </div>
-                            
-                            {/* Email Tabs */}
-                            <EmailTabs 
-                                openEmails={openEmails}
-                                activeEmailId={activeEmailId}
-                                onTabClick={handleTabClick}
-                                onTabClose={handleTabClose}
-                            />
-                            
-                            {/* Email Content */}
-                            <EmailViewer 
-                                email={activeEmail}
-                                className="flex-1 min-h-0"
-                            />
-                        </div>
+                        ) : (
+                            /* Split View when email is selected */
+                            <>
+                                {/* Email List Section */}
+                                <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
+                                    {/* Email List Header */}
+                                    <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
+                                        <div className="flex items-center gap-3">
+                                            {/* Select All Checkbox */}
+                                            <input 
+                                                type="checkbox" 
+                                                checked={selectAll}
+                                                className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                                                onChange={(e) => handleSelectAll(e.target.checked)}
+                                            />
+                                            
+                                            {/* Refresh Button */}
+                                            <button 
+                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                onClick={() => console.log('Refresh clicked')}
+                                                title="Refresh"
+                                            >
+                                                <i className="fas fa-sync-alt text-sm"></i>
+                                            </button>
+                                        </div>
+                                        
+                                        <div className="flex items-center gap-2">
+                                            {/* Archive Button */}
+                                            <button 
+                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                onClick={() => console.log('Archive clicked')}
+                                                title="Archive"
+                                            >
+                                                <i className="fas fa-archive text-sm"></i>
+                                            </button>
+                                            
+                                            {/* Report Spam Button */}
+                                            <button 
+                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                onClick={() => console.log('Report spam clicked')}
+                                                title="Report Spam"
+                                            >
+                                                <i className="fas fa-exclamation-triangle text-sm"></i>
+                                            </button>
+                                            
+                                            {/* Delete Button */}
+                                            <button 
+                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                onClick={() => console.log('Delete clicked')}
+                                                title="Delete"
+                                            >
+                                                <i className="fas fa-trash text-sm"></i>
+                                            </button>
+                                            
+                                            {/* Mark as Read Button */}
+                                            <button 
+                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                onClick={() => console.log('Mark as read clicked')}
+                                                title="Mark as Read"
+                                            >
+                                                <i className="fas fa-envelope-open text-sm"></i>
+                                            </button>
+                                            
+                                            {/* More Actions Dropdown */}
+                                            <button 
+                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                onClick={() => console.log('More actions clicked')}
+                                                title="More Actions"
+                                            >
+                                                <i className="fas fa-ellipsis-v text-sm"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    {/* Email List Content */}
+                                    <div className="flex-1 overflow-y-auto">
+                                        <EmailList 
+                                            selectedEmails={selectedEmails}
+                                            onEmailSelect={handleEmailSelect}
+                                            onEmailClick={handleEmailClick}
+                                            activeEmailId={activeEmailId}
+                                        />
+                                    </div>
+                                </div>
+
+                                {/* Email Viewer Section */}
+                                <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden h-full">
+                                    {/* Email View Header */}
+                                    <div className="h-12 border-b border-gray-200 flex items-center justify-end px-6 flex-shrink-0">
+                                        {/* Action Buttons */}
+                                        {activeEmail && (
+                                            <div className="flex items-center gap-2">
+                                                <button
+                                                    onClick={() => console.log('Archive:', activeEmail.subject)}
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    title="Archive"
+                                                >
+                                                    <i className="fas fa-archive text-sm"></i>
+                                                </button>
+                                                <button
+                                                    onClick={() => console.log('Report spam:', activeEmail.subject)}
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    title="Report Spam"
+                                                >
+                                                    <i className="fas fa-exclamation-triangle text-sm"></i>
+                                                </button>
+                                                <button
+                                                    onClick={() => console.log('Delete:', activeEmail.subject)}
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    title="Delete"
+                                                >
+                                                    <i className="fas fa-trash text-sm"></i>
+                                                </button>
+                                                <button
+                                                    onClick={() => console.log('Mark as', activeEmail.isRead ? 'unread' : 'read', ':', activeEmail.subject)}
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    title={activeEmail.isRead ? 'Mark as Unread' : 'Mark as Read'}
+                                                >
+                                                    <i className={`fas ${activeEmail.isRead ? 'fa-envelope' : 'fa-envelope-open'} text-sm`}></i>
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                                    
+                                    {/* Email Tabs */}
+                                    <EmailTabs 
+                                        openEmails={openEmails}
+                                        activeEmailId={activeEmailId}
+                                        onTabClick={handleTabClick}
+                                        onTabClose={handleTabClose}
+                                    />
+                                    
+                                    {/* Email Content */}
+                                    <EmailViewer 
+                                        email={activeEmail}
+                                        className="flex-1 min-h-0"
+                                    />
+                                </div>
+                            </>
+                        )}
                     </div>
                 </div>
 
