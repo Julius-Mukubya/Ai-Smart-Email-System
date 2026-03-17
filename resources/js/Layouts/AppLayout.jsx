@@ -247,9 +247,8 @@ export default function AppLayout({ children, title }) {
                     <div className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6">
                         <div className="flex-1 max-w-2xl">
                             <SearchBar 
-                                placeholder="Search emails, contacts, or use AI..."
+                                placeholder="Search emails, contacts..."
                                 onSearch={(query) => console.log('Search:', query)}
-                                onAISearch={(query) => console.log('AI Search:', query)}
                             />
                         </div>
                         
@@ -367,45 +366,12 @@ export default function AppLayout({ children, title }) {
                         </div>
 
                         {/* Email Viewer Section */}
-                        <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden">
+                        <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden h-full">
                             {/* Email View Header */}
-                            <div className="h-12 border-b border-gray-200 flex items-center justify-end px-6">
+                            <div className="h-12 border-b border-gray-200 flex items-center justify-end px-6 flex-shrink-0">
                                 {/* Action Buttons */}
                                 {activeEmail && (
-                                    <div className="flex items-center gap-3">
-                                        <button
-                                            onClick={() => console.log('Reply to:', activeEmail.subject)}
-                                            className="px-3 py-1.5 text-xs bg-indigo-600 text-white rounded hover:bg-indigo-700 transition-colors duration-200 flex items-center gap-1.5 h-8 whitespace-nowrap"
-                                            title="Reply"
-                                        >
-                                            <i className="fas fa-reply text-xs"></i>
-                                            Reply
-                                        </button>
-                                        <button
-                                            onClick={() => console.log('Reply All to:', activeEmail.subject)}
-                                            className="px-3 py-1.5 text-xs text-gray-600 border border-gray-300 rounded hover:bg-gray-50 transition-colors duration-200 flex items-center gap-1.5 h-8 whitespace-nowrap"
-                                            title="Reply All"
-                                        >
-                                            <i className="fas fa-reply-all text-xs"></i>
-                                            Reply All
-                                        </button>
-                                        <button
-                                            onClick={() => console.log('Forward:', activeEmail.subject)}
-                                            className="px-3 py-1.5 text-xs text-gray-600 border border-gray-300 rounded hover:bg-gray-50 transition-colors duration-200 flex items-center gap-1.5 h-8 whitespace-nowrap"
-                                            title="Forward"
-                                        >
-                                            <i className="fas fa-share text-xs"></i>
-                                            Forward
-                                        </button>
-                                        <button
-                                            onClick={() => console.log('AI Reply to:', activeEmail.subject)}
-                                            className="px-3 py-1.5 text-xs bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded hover:from-purple-600 hover:to-indigo-700 transition-all duration-200 flex items-center gap-1.5 h-8 whitespace-nowrap"
-                                            title="AI Reply"
-                                        >
-                                            <i className="fas fa-magic-wand-sparkles text-xs"></i>
-                                            AI Reply
-                                        </button>
-                                        <div className="border-l border-gray-300 h-5 mx-3"></div>
+                                    <div className="flex items-center gap-2">
                                         <button
                                             onClick={() => console.log('Archive:', activeEmail.subject)}
                                             className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
@@ -449,6 +415,7 @@ export default function AppLayout({ children, title }) {
                             {/* Email Content */}
                             <EmailViewer 
                                 email={activeEmail}
+                                className="flex-1 min-h-0"
                             />
                         </div>
                     </div>
