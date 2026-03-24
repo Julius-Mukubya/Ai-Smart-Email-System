@@ -10,6 +10,7 @@ import EmailList from '../Components/Email/EmailList';
 import EmailTabs from '../Components/Email/EmailTabs';
 import EmailViewer from '../Components/Email/EmailViewer';
 import AIPanel from '../Components/AI/AIPanel';
+import NewEmailModal from '../Components/Email/NewEmailModal';
 
 export default function AppLayout({ children, title }) {
     const [selectedEmails, setSelectedEmails] = React.useState([]);
@@ -19,6 +20,8 @@ export default function AppLayout({ children, title }) {
     const [activeCategory, setActiveCategory] = React.useState('all');
     const [activeFolder, setActiveFolder] = React.useState('inbox');
     const [activeSection, setActiveSection] = React.useState(null); // For AI & Tools sections
+    const [isAIPanelVisible, setIsAIPanelVisible] = React.useState(true); // For AI panel visibility
+    const [isNewEmailModalOpen, setIsNewEmailModalOpen] = React.useState(false); // For new email modal
 
     const handleEmailSelect = (email, isSelected) => {
         if (isSelected) {
@@ -438,6 +441,47 @@ export default function AppLayout({ children, title }) {
         setActiveEmailId(null);
     };
 
+    // Handle AI Panel toggle
+    const handleAIPanelToggle = () => {
+        setIsAIPanelVisible(!isAIPanelVisible);
+    };
+
+    // Handle AI Panel show (from header button)
+    const handleShowAIPanel = () => {
+        // Do nothing if already on AI Assistant section
+        if (activeSection === 'ai-assistant') {
+            return;
+        }
+        
+        setIsAIPanelVisible(true);
+        // Switch back to inbox if in another section
+        if (activeSection) {
+            setActiveSection(null);
+            setActiveFolder('inbox');
+        }
+    };
+
+    // Handle new email modal
+    const handleNewEmailClick = () => {
+        setIsNewEmailModalOpen(true);
+    };
+
+    const handleNewEmailClose = () => {
+        setIsNewEmailModalOpen(false);
+    };
+
+    const handleEmailSend = (emailData) => {
+        console.log('Sending email:', emailData);
+        // Here you would typically send the email via API
+        // For now, just log the data
+    };
+
+    const handleEmailSaveDraft = (emailData) => {
+        console.log('Saving draft:', emailData);
+        // Here you would typically save the draft via API
+        // For now, just log the data
+    };
+
     // Sample email data for different folders
     const allEmailData = {
         inbox: [
@@ -743,7 +787,7 @@ export default function AppLayout({ children, title }) {
                             variant="primary"
                             size="lg"
                             className="w-full"
-                            onClick={() => console.log('New Email clicked')}
+                            onClick={handleNewEmailClick}
                         />
                     </div>
                     
@@ -845,6 +889,15 @@ export default function AppLayout({ children, title }) {
                         </div>
                         
                         <div className="flex items-center gap-4">
+                            {/* AI Assistant Button */}
+                            <button
+                                onClick={handleShowAIPanel}
+                                className="p-2 text-gray-500 hover:text-purple-600 hover:bg-purple-50 rounded-lg transition-colors duration-200"
+                                title="AI Assistant"
+                            >
+                                <i className="fas fa-magic-wand-sparkles text-lg"></i>
+                            </button>
+                            
                             <NotificationBell 
                                 count={2}
                                 notifications={sampleNotifications}
@@ -1072,12 +1125,23 @@ export default function AppLayout({ children, title }) {
                     </div>
                 </div>
 
-                {/* AI Assistant Section */}
-                <AIPanel 
-                    activeEmail={activeEmail}
-                    onToggle={() => console.log('Toggle AI Panel')}
-                />
+                {/* AI Assistant Section - show when visible and not in AI Assistant section */}
+                {isAIPanelVisible && activeSection !== 'ai-assistant' && (
+                    <AIPanel 
+                        activeEmail={activeEmail}
+                        onToggle={handleAIPanelToggle}
+                        onMaximize={() => handleSectionClick('ai-assistant')}
+                    />
+                )}
             </div>
+
+            {/* New Email Modal */}
+            <NewEmailModal
+                isOpen={isNewEmailModalOpen}
+                onClose={handleNewEmailClose}
+                onSend={handleEmailSend}
+                onSaveDraft={handleEmailSaveDraft}
+            />
         </>
     );
 }

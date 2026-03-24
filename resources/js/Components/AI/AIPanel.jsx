@@ -4,6 +4,7 @@ import AIChatMessage from './AIChatMessage';
 const AIPanel = ({ 
     isOpen = true,
     onToggle = null,
+    onMaximize = null,
     activeEmail = null,
     className = ""
 }) => {
@@ -79,14 +80,26 @@ const AIPanel = ({
                         <p className="text-xs text-gray-500">Always ready to help</p>
                     </div>
                 </div>
-                {onToggle && (
+                <div className="flex items-center gap-1">
+                    {/* Maximize Button */}
                     <button
-                        onClick={onToggle}
+                        onClick={onMaximize}
                         className="p-1 text-gray-400 hover:text-gray-600 rounded"
+                        title="Maximize"
                     >
-                        <i className="fas fa-times text-sm"></i>
+                        <i className="fas fa-expand text-sm"></i>
                     </button>
-                )}
+                    {/* Close Button */}
+                    {onToggle && (
+                        <button
+                            onClick={onToggle}
+                            className="p-1 text-gray-400 hover:text-gray-600 rounded"
+                            title="Close"
+                        >
+                            <i className="fas fa-times text-sm"></i>
+                        </button>
+                    )}
+                </div>
             </div>
 
             {/* Quick Actions */}
