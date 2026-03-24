@@ -27,31 +27,67 @@ const EmailViewer = ({
 
     return (
         <div className={`h-full flex flex-col ${className}`}>
-            {/* Email Header - Fixed height */}
-            <div className="h-32 p-6 border-b border-gray-200 flex-shrink-0">
-                <div className="flex items-start gap-4 mb-4">
-                    {/* Sender Avatar */}
-                    <div className="w-12 h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-medium flex-shrink-0">
-                        {email.sender.avatar ? (
-                            <img 
-                                src={email.sender.avatar} 
-                                alt={email.sender.name}
-                                className="w-12 h-12 rounded-full object-cover"
-                            />
-                        ) : (
-                            getInitials(email.sender.name)
-                        )}
-                    </div>
-                    
-                    <div className="flex-1">
-                        <h1 className="text-xl font-semibold text-gray-900 mb-2">
-                            {email.subject}
-                        </h1>
-                        <div className="flex items-center gap-4 text-sm text-gray-600">
-                            <span className="font-medium">{email.sender.name}</span>
-                            <span>&lt;{email.sender.email}&gt;</span>
-                            <span>{email.time}</span>
+            {/* Email Header - responsive layout */}
+            <div className="min-h-32 p-4 md:p-6 border-b border-gray-200 flex-shrink-0">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-4">
+                    <div className="flex items-start gap-3 md:gap-4 flex-1 min-w-0">
+                        {/* Sender Avatar */}
+                        <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-gray-300 flex items-center justify-center text-white font-medium flex-shrink-0">
+                            {email.sender.avatar ? (
+                                <img 
+                                    src={email.sender.avatar} 
+                                    alt={email.sender.name}
+                                    className="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover"
+                                />
+                            ) : (
+                                <span className="text-sm md:text-base">
+                                    {getInitials(email.sender.name)}
+                                </span>
+                            )}
                         </div>
+                        
+                        <div className="flex-1 min-w-0">
+                            <h1 className="text-lg md:text-xl font-semibold text-gray-900 mb-2 break-words">
+                                {email.subject}
+                            </h1>
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 text-sm text-gray-600">
+                                <span className="font-medium truncate">{email.sender.name}</span>
+                                <span className="text-xs sm:text-sm truncate">&lt;{email.sender.email}&gt;</span>
+                                <span className="text-xs sm:text-sm flex-shrink-0">{email.time}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Action Buttons - responsive positioning */}
+                    <div className="flex items-center justify-end gap-1 md:gap-2 flex-shrink-0">
+                        <button
+                            onClick={() => console.log('Archive:', email.subject)}
+                            className="p-1.5 md:p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+                            title="Archive"
+                        >
+                            <i className="fas fa-archive text-sm"></i>
+                        </button>
+                        <button
+                            onClick={() => console.log('Report spam:', email.subject)}
+                            className="p-1.5 md:p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+                            title="Report Spam"
+                        >
+                            <i className="fas fa-exclamation-triangle text-sm"></i>
+                        </button>
+                        <button
+                            onClick={() => console.log('Delete:', email.subject)}
+                            className="p-1.5 md:p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+                            title="Delete"
+                        >
+                            <i className="fas fa-trash text-sm"></i>
+                        </button>
+                        <button
+                            onClick={() => console.log('Mark as', email.isRead ? 'unread' : 'read', ':', email.subject)}
+                            className="p-1.5 md:p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+                            title={email.isRead ? 'Mark as Unread' : 'Mark as Read'}
+                        >
+                            <i className={`fas ${email.isRead ? 'fa-envelope' : 'fa-envelope-open'} text-sm`}></i>
+                        </button>
                     </div>
                 </div>
                 

@@ -16,6 +16,7 @@ export default function AppLayout({ children, title }) {
     const [selectAll, setSelectAll] = React.useState(false);
     const [openEmails, setOpenEmails] = React.useState([]);
     const [activeEmailId, setActiveEmailId] = React.useState(null);
+    const [activeCategory, setActiveCategory] = React.useState('all');
 
     const handleEmailSelect = (email, isSelected) => {
         if (isSelected) {
@@ -52,19 +53,12 @@ export default function AppLayout({ children, title }) {
     const handleSelectAll = (checked) => {
         setSelectAll(checked);
         if (checked) {
-            // Select all email IDs (1-5 based on sample data)
-            const allEmailIds = [1, 2, 3, 4, 5];
-            setSelectedEmails(allEmailIds);
-            // Add all emails to tabs (get from EmailList sample data)
-            const sampleEmails = [
-                { id: 1, sender: { name: 'Sarah Johnson', email: 'sarah@company.com', avatar: null }, subject: 'Quarterly Report Meeting', preview: 'Hi team, I wanted to schedule our quarterly report meeting for next week. Please let me know your availability...', time: '2 min ago', isRead: false, isStarred: true, hasAttachment: true },
-                { id: 2, sender: { name: 'Marketing Team', email: 'marketing@company.com', avatar: null }, subject: 'New Campaign Results', preview: 'The latest email campaign has shown excellent results with a 25% open rate and 8% click-through rate...', time: '1 hour ago', isRead: false, isStarred: false, hasAttachment: false },
-                { id: 3, sender: { name: 'John Smith', email: 'john@client.com', avatar: null }, subject: 'Project Update', preview: 'I wanted to give you a quick update on the project progress. We are currently ahead of schedule...', time: '3 hours ago', isRead: true, isStarred: false, hasAttachment: false },
-                { id: 4, sender: { name: 'AI Assistant', email: 'ai@aomail.com', avatar: null }, subject: 'Daily Email Summary', preview: 'Here is your daily email summary: 12 new emails, 3 important messages, 2 meeting requests...', time: '6 hours ago', isRead: true, isStarred: true, hasAttachment: false },
-                { id: 5, sender: { name: 'Support Team', email: 'support@service.com', avatar: null }, subject: 'Ticket #12345 Resolved', preview: 'Your support ticket has been resolved. Thank you for your patience while we worked on this issue...', time: '1 day ago', isRead: true, isStarred: false, hasAttachment: false }
-            ];
-            setOpenEmails(sampleEmails);
-            setActiveEmailId(1); // Set first email as active
+            // Select all filtered email IDs
+            const filteredEmailIds = filteredEmails.map(email => email.id);
+            setSelectedEmails(filteredEmailIds);
+            // Add all filtered emails to tabs
+            setOpenEmails(filteredEmails);
+            setActiveEmailId(filteredEmails.length > 0 ? filteredEmails[0].id : null);
         } else {
             setSelectedEmails([]);
             setOpenEmails([]);
@@ -107,6 +101,95 @@ export default function AppLayout({ children, title }) {
 
     // Get the currently active email
     const activeEmail = openEmails.find(email => email.id === activeEmailId) || null;
+
+    // Handle category selection
+    const handleCategoryClick = (categoryId) => {
+        setActiveCategory(categoryId);
+        // Clear selections when switching categories
+        setSelectedEmails([]);
+        setSelectAll(false);
+        // Close all open emails when switching categories
+        setOpenEmails([]);
+        setActiveEmailId(null);
+    };
+
+    // Sample email data (moved here to calculate counts)
+    const sampleEmails = [
+        {
+            id: 1,
+            sender: { name: 'Sarah Johnson', email: 'sarah@company.com', avatar: null },
+            subject: 'Quarterly Report Meeting',
+            preview: 'Hi team, I wanted to schedule our quarterly report meeting for next week. Please let me know your availability...',
+            aiSummary: 'Meeting request for quarterly report next week. Requires team availability confirmation.',
+            time: '2 min ago',
+            isRead: false,
+            isStarred: true,
+            hasAttachment: true
+        },
+        {
+            id: 2,
+            sender: { name: 'Marketing Team', email: 'marketing@company.com', avatar: null },
+            subject: 'New Campaign Results',
+            preview: 'The latest email campaign has shown excellent results with a 25% open rate and 8% click-through rate...',
+            aiSummary: 'Campaign performance: 25% open rate, 8% CTR, 15% improvement over previous campaign.',
+            time: '1 hour ago',
+            isRead: false,
+            isStarred: false,
+            hasAttachment: false
+        },
+        {
+            id: 3,
+            sender: { name: 'John Smith', email: 'john@client.com', avatar: null },
+            subject: 'Project Update',
+            preview: 'I wanted to give you a quick update on the project progress. We are currently ahead of schedule...',
+            aiSummary: 'Project status update: ahead of schedule, positive progress report.',
+            time: '3 hours ago',
+            isRead: true,
+            isStarred: false,
+            hasAttachment: false
+        },
+        {
+            id: 4,
+            sender: { name: 'AI Assistant', email: 'ai@aomail.com', avatar: null },
+            subject: 'Daily Email Summary',
+            preview: 'Here is your daily email summary: 12 new emails, 3 important messages, 2 meeting requests...',
+            time: '6 hours ago',
+            isRead: true,
+            isStarred: true,
+            hasAttachment: false
+        },
+        {
+            id: 5,
+            sender: { name: 'Support Team', email: 'support@service.com', avatar: null },
+            subject: 'Ticket #12345 Resolved',
+            preview: 'Your support ticket has been resolved. Thank you for your patience while we worked on this issue...',
+            aiSummary: 'Support ticket #12345 resolved successfully. Issue fixed.',
+            time: '1 day ago',
+            isRead: true,
+            isStarred: false,
+            hasAttachment: false
+        }
+    ];
+
+    // Filter emails based on active category
+    const getFilteredEmails = () => {
+        switch (activeCategory) {
+            case 'read':
+                return sampleEmails.filter(email => email.isRead);
+            case 'unread':
+                return sampleEmails.filter(email => !email.isRead);
+            case 'all':
+            default:
+                return sampleEmails;
+        }
+    };
+
+    const filteredEmails = getFilteredEmails();
+
+    // Calculate category counts
+    const allCount = sampleEmails.length;
+    const readCount = sampleEmails.filter(email => email.isRead).length;
+    const unreadCount = sampleEmails.filter(email => !email.isRead).length;
     // Sample notifications data
     const sampleNotifications = [
         {
@@ -135,11 +218,11 @@ export default function AppLayout({ children, title }) {
         avatar: null
     };
 
-    // Sample categories data
+    // Sample categories data with dynamic counts
     const categories = [
-        { id: 'all', name: 'All', icon: 'fas fa-inbox', count: 45 },
-        { id: 'read', name: 'Read', icon: 'fas fa-envelope-open', count: 33 },
-        { id: 'unread', name: 'Unread', icon: 'fas fa-envelope', count: 12 }
+        { id: 'all', name: 'All', icon: 'fas fa-inbox', count: allCount },
+        { id: 'read', name: 'Read', icon: 'fas fa-envelope-open', count: readCount },
+        { id: 'unread', name: 'Unread', icon: 'fas fa-envelope', count: unreadCount }
     ];
 
     return (
@@ -276,8 +359,8 @@ export default function AppLayout({ children, title }) {
                                 icon={category.icon}
                                 name={category.name}
                                 count={category.count}
-                                isActive={category.id === 'all'}
-                                onClick={() => console.log('Category clicked:', category.name)}
+                                isActive={activeCategory === category.id}
+                                onClick={() => handleCategoryClick(category.id)}
                             />
                         ))}
                     </div>
@@ -359,6 +442,7 @@ export default function AppLayout({ children, title }) {
                                 {/* Full Width Email List Content */}
                                 <div className="flex-1 overflow-y-auto">
                                     <EmailList 
+                                        emails={filteredEmails}
                                         selectedEmails={selectedEmails}
                                         onEmailSelect={handleEmailSelect}
                                         onEmailClick={handleEmailClick}
@@ -442,6 +526,7 @@ export default function AppLayout({ children, title }) {
                                     {/* Email List Content */}
                                     <div className="flex-1 overflow-y-auto">
                                         <EmailList 
+                                            emails={filteredEmails}
                                             selectedEmails={selectedEmails}
                                             onEmailSelect={handleEmailSelect}
                                             onEmailClick={handleEmailClick}
@@ -452,43 +537,6 @@ export default function AppLayout({ children, title }) {
 
                                 {/* Email Viewer Section */}
                                 <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden h-full">
-                                    {/* Email View Header */}
-                                    <div className="h-12 border-b border-gray-200 flex items-center justify-end px-6 flex-shrink-0">
-                                        {/* Action Buttons */}
-                                        {activeEmail && (
-                                            <div className="flex items-center gap-2">
-                                                <button
-                                                    onClick={() => console.log('Archive:', activeEmail.subject)}
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    title="Archive"
-                                                >
-                                                    <i className="fas fa-archive text-sm"></i>
-                                                </button>
-                                                <button
-                                                    onClick={() => console.log('Report spam:', activeEmail.subject)}
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    title="Report Spam"
-                                                >
-                                                    <i className="fas fa-exclamation-triangle text-sm"></i>
-                                                </button>
-                                                <button
-                                                    onClick={() => console.log('Delete:', activeEmail.subject)}
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    title="Delete"
-                                                >
-                                                    <i className="fas fa-trash text-sm"></i>
-                                                </button>
-                                                <button
-                                                    onClick={() => console.log('Mark as', activeEmail.isRead ? 'unread' : 'read', ':', activeEmail.subject)}
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    title={activeEmail.isRead ? 'Mark as Unread' : 'Mark as Read'}
-                                                >
-                                                    <i className={`fas ${activeEmail.isRead ? 'fa-envelope' : 'fa-envelope-open'} text-sm`}></i>
-                                                </button>
-                                            </div>
-                                        )}
-                                    </div>
-                                    
                                     {/* Email Tabs */}
                                     <EmailTabs 
                                         openEmails={openEmails}
