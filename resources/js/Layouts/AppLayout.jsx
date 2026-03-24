@@ -18,6 +18,7 @@ export default function AppLayout({ children, title }) {
     const [activeEmailId, setActiveEmailId] = React.useState(null);
     const [activeCategory, setActiveCategory] = React.useState('all');
     const [activeFolder, setActiveFolder] = React.useState('inbox');
+    const [activeSection, setActiveSection] = React.useState(null); // For AI & Tools sections
 
     const handleEmailSelect = (email, isSelected) => {
         if (isSelected) {
@@ -103,6 +104,304 @@ export default function AppLayout({ children, title }) {
     // Get the currently active email
     const activeEmail = openEmails.find(email => email.id === activeEmailId) || null;
 
+    // Render content based on active section
+    const renderSectionContent = () => {
+        switch (activeSection) {
+            case 'ai-assistant':
+                return (
+                    <div className="flex-1 flex items-center justify-center bg-gradient-to-br from-purple-50 to-indigo-50">
+                        <div className="text-center max-w-md">
+                            <div className="w-20 h-20 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i className="fas fa-magic-wand-sparkles text-white text-2xl"></i>
+                            </div>
+                            <h2 className="text-2xl font-bold text-gray-900 mb-4">AI Assistant</h2>
+                            <p className="text-gray-600 mb-6">Your intelligent email companion is ready to help with drafting, summarizing, and managing your emails.</p>
+                            <div className="space-y-3">
+                                <button className="w-full px-4 py-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-lg hover:from-purple-600 hover:to-indigo-700 transition-all">
+                                    <i className="fas fa-pen mr-2"></i>Draft Email
+                                </button>
+                                <button className="w-full px-4 py-2 border border-purple-300 text-purple-700 rounded-lg hover:bg-purple-50 transition-colors">
+                                    <i className="fas fa-list mr-2"></i>Summarize Inbox
+                                </button>
+                                <button className="w-full px-4 py-2 border border-purple-300 text-purple-700 rounded-lg hover:bg-purple-50 transition-colors">
+                                    <i className="fas fa-language mr-2"></i>Translate Emails
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            
+            case 'analytics':
+                return (
+                    <div className="flex-1 p-6 bg-gray-50 overflow-y-auto">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-2xl font-bold text-gray-900 mb-6">Email Analytics</h2>
+                            
+                            {/* Stats Cards */}
+                            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                                <div className="bg-white p-6 rounded-lg shadow-sm">
+                                    <div className="flex items-center">
+                                        <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                            <i className="fas fa-envelope text-blue-600"></i>
+                                        </div>
+                                        <div className="ml-4">
+                                            <p className="text-sm text-gray-600">Total Emails</p>
+                                            <p className="text-2xl font-bold text-gray-900">1,247</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-white p-6 rounded-lg shadow-sm">
+                                    <div className="flex items-center">
+                                        <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                            <i className="fas fa-paper-plane text-green-600"></i>
+                                        </div>
+                                        <div className="ml-4">
+                                            <p className="text-sm text-gray-600">Sent Today</p>
+                                            <p className="text-2xl font-bold text-gray-900">23</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-white p-6 rounded-lg shadow-sm">
+                                    <div className="flex items-center">
+                                        <div className="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                            <i className="fas fa-clock text-yellow-600"></i>
+                                        </div>
+                                        <div className="ml-4">
+                                            <p className="text-sm text-gray-600">Avg Response</p>
+                                            <p className="text-2xl font-bold text-gray-900">2.4h</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-white p-6 rounded-lg shadow-sm">
+                                    <div className="flex items-center">
+                                        <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                            <i className="fas fa-magic-wand-sparkles text-purple-600"></i>
+                                        </div>
+                                        <div className="ml-4">
+                                            <p className="text-sm text-gray-600">AI Assisted</p>
+                                            <p className="text-2xl font-bold text-gray-900">156</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            {/* Charts Placeholder */}
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div className="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Email Volume</h3>
+                                    <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+                                        <p className="text-gray-500">Chart visualization would go here</p>
+                                    </div>
+                                </div>
+                                
+                                <div className="bg-white p-6 rounded-lg shadow-sm">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Response Times</h3>
+                                    <div className="h-64 bg-gray-100 rounded-lg flex items-center justify-center">
+                                        <p className="text-gray-500">Chart visualization would go here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            
+            case 'bulk-messaging':
+                return (
+                    <div className="flex-1 p-6 bg-gray-50 overflow-y-auto">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-2xl font-bold text-gray-900 mb-6">Bulk Messaging</h2>
+                            
+                            <div className="bg-white rounded-lg shadow-sm p-6">
+                                <div className="mb-6">
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                                    <input 
+                                        type="text" 
+                                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                                        placeholder="Enter email subject..."
+                                    />
+                                </div>
+                                
+                                <div className="mb-6">
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">Message Template</label>
+                                    <textarea 
+                                        rows="8"
+                                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                                        placeholder="Hi {{name}},&#10;&#10;Your message here...&#10;&#10;Available placeholders: {{name}}, {{company}}, {{email}}"
+                                    ></textarea>
+                                </div>
+                                
+                                <div className="mb-6">
+                                    <label className="block text-sm font-medium text-gray-700 mb-2">Recipients</label>
+                                    <div className="border border-gray-300 rounded-lg p-4 bg-gray-50">
+                                        <p className="text-sm text-gray-600 mb-2">Upload CSV or select from contacts</p>
+                                        <div className="flex gap-3">
+                                            <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                                                <i className="fas fa-upload mr-2"></i>Upload CSV
+                                            </button>
+                                            <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                                <i className="fas fa-users mr-2"></i>Select Contacts
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="flex justify-end gap-3">
+                                    <button className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                        Save Draft
+                                    </button>
+                                    <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                                        <i className="fas fa-paper-plane mr-2"></i>Send Campaign
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            
+            case 'email-categories':
+                return (
+                    <div className="flex-1 p-6 bg-gray-50 overflow-y-auto">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-2xl font-bold text-gray-900 mb-6">Email Categories</h2>
+                            
+                            <div className="bg-white rounded-lg shadow-sm p-6 mb-6">
+                                <h3 className="text-lg font-semibold text-gray-900 mb-4">Auto-Categorization Rules</h3>
+                                <div className="space-y-4">
+                                    <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                        <div>
+                                            <h4 className="font-medium text-gray-900">Work Emails</h4>
+                                            <p className="text-sm text-gray-600">Emails from company domains and work-related keywords</p>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded-full">Active</span>
+                                            <button className="text-gray-400 hover:text-gray-600">
+                                                <i className="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                        <div>
+                                            <h4 className="font-medium text-gray-900">Personal</h4>
+                                            <p className="text-sm text-gray-600">Emails from friends, family, and personal contacts</p>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <span className="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Active</span>
+                                            <button className="text-gray-400 hover:text-gray-600">
+                                                <i className="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                                        <div>
+                                            <h4 className="font-medium text-gray-900">Newsletters</h4>
+                                            <p className="text-sm text-gray-600">Marketing emails and subscriptions</p>
+                                        </div>
+                                        <div className="flex items-center gap-3">
+                                            <span className="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full">Active</span>
+                                            <button className="text-gray-400 hover:text-gray-600">
+                                                <i className="fas fa-edit"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <button className="mt-4 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                                    <i className="fas fa-plus mr-2"></i>Add New Rule
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            
+            case 'settings':
+                return (
+                    <div className="flex-1 p-6 bg-gray-50 overflow-y-auto">
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-2xl font-bold text-gray-900 mb-6">Settings</h2>
+                            
+                            <div className="space-y-6">
+                                {/* Account Settings */}
+                                <div className="bg-white rounded-lg shadow-sm p-6">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Account Settings</h3>
+                                    <div className="space-y-4">
+                                        <div>
+                                            <label className="block text-sm font-medium text-gray-700 mb-2">Display Name</label>
+                                            <input 
+                                                type="text" 
+                                                defaultValue="John Doe"
+                                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                            <input 
+                                                type="email" 
+                                                defaultValue="john.doe@aomail.com"
+                                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                {/* AI Settings */}
+                                <div className="bg-white rounded-lg shadow-sm p-6">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4">AI Assistant Settings</h3>
+                                    <div className="space-y-4">
+                                        <div className="flex items-center justify-between">
+                                            <div>
+                                                <h4 className="font-medium text-gray-900">Auto-generate summaries</h4>
+                                                <p className="text-sm text-gray-600">Automatically create AI summaries for incoming emails</p>
+                                            </div>
+                                            <label className="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" defaultChecked className="sr-only peer" />
+                                                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                                            </label>
+                                        </div>
+                                        
+                                        <div className="flex items-center justify-between">
+                                            <div>
+                                                <h4 className="font-medium text-gray-900">Smart reply suggestions</h4>
+                                                <p className="text-sm text-gray-600">Show AI-powered reply suggestions</p>
+                                            </div>
+                                            <label className="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" defaultChecked className="sr-only peer" />
+                                                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                {/* Notification Settings */}
+                                <div className="bg-white rounded-lg shadow-sm p-6">
+                                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Notifications</h3>
+                                    <div className="space-y-4">
+                                        <div className="flex items-center justify-between">
+                                            <div>
+                                                <h4 className="font-medium text-gray-900">Email notifications</h4>
+                                                <p className="text-sm text-gray-600">Receive notifications for new emails</p>
+                                            </div>
+                                            <label className="relative inline-flex items-center cursor-pointer">
+                                                <input type="checkbox" defaultChecked className="sr-only peer" />
+                                                <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-indigo-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                );
+            
+            default:
+                return null;
+        }
+    };
+
     // Handle category selection
     const handleCategoryClick = (categoryId) => {
         setActiveCategory(categoryId);
@@ -118,10 +417,23 @@ export default function AppLayout({ children, title }) {
     const handleFolderClick = (folderId) => {
         setActiveFolder(folderId);
         setActiveCategory('all'); // Reset to 'all' when switching folders
+        setActiveSection(null); // Clear AI & Tools section
         // Clear selections when switching folders
         setSelectedEmails([]);
         setSelectAll(false);
         // Close all open emails when switching folders
+        setOpenEmails([]);
+        setActiveEmailId(null);
+    };
+
+    // Handle AI & Tools section selection
+    const handleSectionClick = (sectionId) => {
+        setActiveSection(sectionId);
+        setActiveFolder(null); // Clear folder selection
+        setActiveCategory('all'); // Reset category
+        // Clear email-related state
+        setSelectedEmails([]);
+        setSelectAll(false);
         setOpenEmails([]);
         setActiveEmailId(null);
     };
@@ -488,29 +800,34 @@ export default function AppLayout({ children, title }) {
                         {/* AI & Tools Section */}
                         <div className="space-y-1">
                             <SidebarItem 
-                                icon="fas fa-robot" 
+                                icon="fas fa-magic-wand-sparkles" 
                                 text="AI Assistant" 
-                                onClick={() => console.log('AI Assistant clicked')}
+                                isActive={activeSection === 'ai-assistant'}
+                                onClick={() => handleSectionClick('ai-assistant')}
                             />
                             <SidebarItem 
                                 icon="fas fa-chart-bar" 
                                 text="Analytics" 
-                                onClick={() => console.log('Analytics clicked')}
+                                isActive={activeSection === 'analytics'}
+                                onClick={() => handleSectionClick('analytics')}
                             />
                             <SidebarItem 
                                 icon="fas fa-users" 
                                 text="Bulk Messaging" 
-                                onClick={() => console.log('Bulk Messaging clicked')}
+                                isActive={activeSection === 'bulk-messaging'}
+                                onClick={() => handleSectionClick('bulk-messaging')}
                             />
                             <SidebarItem 
                                 icon="fas fa-tags" 
                                 text="Email Categories" 
-                                onClick={() => console.log('Email Categories clicked')}
+                                isActive={activeSection === 'email-categories'}
+                                onClick={() => handleSectionClick('email-categories')}
                             />
                             <SidebarItem 
                                 icon="fas fa-cog" 
                                 text="Settings" 
-                                onClick={() => console.log('Settings clicked')}
+                                isActive={activeSection === 'settings'}
+                                onClick={() => handleSectionClick('settings')}
                             />
                         </div>
                     </nav>
@@ -543,110 +860,32 @@ export default function AppLayout({ children, title }) {
                         </div>
                     </div>
 
-                    {/* Categories */}
-                    <div className="h-12 bg-white border-b border-gray-200 flex items-center px-6 gap-4">
-                        {categories.map((category) => (
-                            <Category
-                                key={category.id}
-                                icon={category.icon}
-                                name={category.name}
-                                count={category.count}
-                                isActive={activeCategory === category.id}
-                                onClick={() => handleCategoryClick(category.id)}
-                            />
-                        ))}
-                    </div>
+                    {/* Categories - only show for email folders */}
+                    {!activeSection && (
+                        <div className="h-12 bg-white border-b border-gray-200 flex items-center px-6 gap-4">
+                            {categories.map((category) => (
+                                <Category
+                                    key={category.id}
+                                    icon={category.icon}
+                                    name={category.name}
+                                    count={category.count}
+                                    isActive={activeCategory === category.id}
+                                    onClick={() => handleCategoryClick(category.id)}
+                                />
+                            ))}
+                        </div>
+                    )}
 
                     {/* Email Content Area */}
                     <div className="flex-1 flex overflow-hidden">
-                        {/* Conditional Layout based on email selection */}
-                        {!activeEmail ? (
-                            /* Full Width Email List when no email selected */
-                            <div className="flex-1 bg-white flex flex-col">
-                                {/* Email List Header */}
-                                <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
-                                    <div className="flex items-center gap-3">
-                                        {/* Select All Checkbox */}
-                                        <input 
-                                            type="checkbox" 
-                                            checked={selectAll}
-                                            className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
-                                            onChange={(e) => handleSelectAll(e.target.checked)}
-                                        />
-                                        
-                                        {/* Refresh Button */}
-                                        <button 
-                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                            onClick={() => console.log('Refresh clicked')}
-                                            title="Refresh"
-                                        >
-                                            <i className="fas fa-sync-alt text-sm"></i>
-                                        </button>
-                                    </div>
-                                    
-                                    <div className="flex items-center gap-2">
-                                        {/* Archive Button */}
-                                        <button 
-                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                            onClick={() => console.log('Archive clicked')}
-                                            title="Archive"
-                                        >
-                                            <i className="fas fa-archive text-sm"></i>
-                                        </button>
-                                        
-                                        {/* Report Spam Button */}
-                                        <button 
-                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                            onClick={() => console.log('Report spam clicked')}
-                                            title="Report Spam"
-                                        >
-                                            <i className="fas fa-exclamation-triangle text-sm"></i>
-                                        </button>
-                                        
-                                        {/* Delete Button */}
-                                        <button 
-                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                            onClick={() => console.log('Delete clicked')}
-                                            title="Delete"
-                                        >
-                                            <i className="fas fa-trash text-sm"></i>
-                                        </button>
-                                        
-                                        {/* Mark as Read Button */}
-                                        <button 
-                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                            onClick={() => console.log('Mark as read clicked')}
-                                            title="Mark as Read"
-                                        >
-                                            <i className="fas fa-envelope-open text-sm"></i>
-                                        </button>
-                                        
-                                        {/* More Actions Dropdown */}
-                                        <button 
-                                            className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                            onClick={() => console.log('More actions clicked')}
-                                            title="More Actions"
-                                        >
-                                            <i className="fas fa-ellipsis-v text-sm"></i>
-                                        </button>
-                                    </div>
-                                </div>
-                                {/* Full Width Email List Content */}
-                                <div className="flex-1 overflow-y-auto">
-                                    <EmailList 
-                                        emails={filteredEmails}
-                                        selectedEmails={selectedEmails}
-                                        onEmailSelect={handleEmailSelect}
-                                        onEmailClick={handleEmailClick}
-                                        activeEmailId={activeEmailId}
-                                    />
-                                </div>
-                            </div>
+                        {/* Show AI & Tools section content */}
+                        {activeSection ? (
+                            renderSectionContent()
                         ) : (
-                            /* Split View when email is selected */
-                            <>
-                                {/* Email List Section */}
-                                <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
+                            /* Conditional Layout based on email selection */
+                            !activeEmail ? (
+                                /* Full Width Email List when no email selected */
+                                <div className="flex-1 bg-white flex flex-col">
                                     {/* Email List Header */}
                                     <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
                                         <div className="flex items-center gap-3">
@@ -715,7 +954,7 @@ export default function AppLayout({ children, title }) {
                                             </button>
                                         </div>
                                     </div>
-                                    {/* Email List Content */}
+                                    {/* Full Width Email List Content */}
                                     <div className="flex-1 overflow-y-auto">
                                         <EmailList 
                                             emails={filteredEmails}
@@ -726,24 +965,109 @@ export default function AppLayout({ children, title }) {
                                         />
                                     </div>
                                 </div>
+                            ) : (
+                                /* Split View when email is selected */
+                                <>
+                                    {/* Email List Section */}
+                                    <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
+                                        {/* Email List Header */}
+                                        <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
+                                            <div className="flex items-center gap-3">
+                                                {/* Select All Checkbox */}
+                                                <input 
+                                                    type="checkbox" 
+                                                    checked={selectAll}
+                                                    className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
+                                                    onChange={(e) => handleSelectAll(e.target.checked)}
+                                                />
+                                                
+                                                {/* Refresh Button */}
+                                                <button 
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    onClick={() => console.log('Refresh clicked')}
+                                                    title="Refresh"
+                                                >
+                                                    <i className="fas fa-sync-alt text-sm"></i>
+                                                </button>
+                                            </div>
+                                            
+                                            <div className="flex items-center gap-2">
+                                                {/* Archive Button */}
+                                                <button 
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    onClick={() => console.log('Archive clicked')}
+                                                    title="Archive"
+                                                >
+                                                    <i className="fas fa-archive text-sm"></i>
+                                                </button>
+                                                
+                                                {/* Report Spam Button */}
+                                                <button 
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    onClick={() => console.log('Report spam clicked')}
+                                                    title="Report Spam"
+                                                >
+                                                    <i className="fas fa-exclamation-triangle text-sm"></i>
+                                                </button>
+                                                
+                                                {/* Delete Button */}
+                                                <button 
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    onClick={() => console.log('Delete clicked')}
+                                                    title="Delete"
+                                                >
+                                                    <i className="fas fa-trash text-sm"></i>
+                                                </button>
+                                                
+                                                {/* Mark as Read Button */}
+                                                <button 
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    onClick={() => console.log('Mark as read clicked')}
+                                                    title="Mark as Read"
+                                                >
+                                                    <i className="fas fa-envelope-open text-sm"></i>
+                                                </button>
+                                                
+                                                {/* More Actions Dropdown */}
+                                                <button 
+                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+                                                    onClick={() => console.log('More actions clicked')}
+                                                    title="More Actions"
+                                                >
+                                                    <i className="fas fa-ellipsis-v text-sm"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        {/* Email List Content */}
+                                        <div className="flex-1 overflow-y-auto">
+                                            <EmailList 
+                                                emails={filteredEmails}
+                                                selectedEmails={selectedEmails}
+                                                onEmailSelect={handleEmailSelect}
+                                                onEmailClick={handleEmailClick}
+                                                activeEmailId={activeEmailId}
+                                            />
+                                        </div>
+                                    </div>
 
-                                {/* Email Viewer Section */}
-                                <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden h-full">
-                                    {/* Email Tabs */}
-                                    <EmailTabs 
-                                        openEmails={openEmails}
-                                        activeEmailId={activeEmailId}
-                                        onTabClick={handleTabClick}
-                                        onTabClose={handleTabClose}
-                                    />
-                                    
-                                    {/* Email Content */}
-                                    <EmailViewer 
-                                        email={activeEmail}
-                                        className="flex-1 min-h-0"
-                                    />
-                                </div>
-                            </>
+                                    {/* Email Viewer Section */}
+                                    <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden h-full">
+                                        {/* Email Tabs */}
+                                        <EmailTabs 
+                                            openEmails={openEmails}
+                                            activeEmailId={activeEmailId}
+                                            onTabClick={handleTabClick}
+                                            onTabClose={handleTabClose}
+                                        />
+                                        
+                                        {/* Email Content */}
+                                        <EmailViewer 
+                                            email={activeEmail}
+                                            className="flex-1 min-h-0"
+                                        />
+                                    </div>
+                                </>
+                            )
                         )}
                     </div>
                 </div>
