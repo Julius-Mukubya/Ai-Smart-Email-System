@@ -21,6 +21,7 @@ export default function AppLayout({ children, title }) {
     const [activeFolder, setActiveFolder] = React.useState('inbox');
     const [activeSection, setActiveSection] = React.useState(null); // For AI & Tools sections
     const [isAIPanelVisible, setIsAIPanelVisible] = React.useState(true); // For AI panel visibility
+    const [isAIPanelMaximized, setIsAIPanelMaximized] = React.useState(false); // For AI panel maximized state
     const [isNewEmailModalOpen, setIsNewEmailModalOpen] = React.useState(false); // For new email modal
 
     const handleEmailSelect = (email, isSelected) => {
@@ -444,6 +445,15 @@ export default function AppLayout({ children, title }) {
     // Handle AI Panel toggle
     const handleAIPanelToggle = () => {
         setIsAIPanelVisible(!isAIPanelVisible);
+        // If closing, also un-maximize
+        if (isAIPanelVisible) {
+            setIsAIPanelMaximized(false);
+        }
+    };
+
+    // Handle AI Panel maximize
+    const handleAIPanelMaximize = () => {
+        setIsAIPanelMaximized(!isAIPanelMaximized);
     };
 
     // Handle AI Panel show (from header button)
@@ -454,6 +464,7 @@ export default function AppLayout({ children, title }) {
         }
         
         setIsAIPanelVisible(true);
+        setIsAIPanelMaximized(false); // Reset maximize state when showing
         // Switch back to inbox if in another section
         if (activeSection) {
             setActiveSection(null);
@@ -913,24 +924,39 @@ export default function AppLayout({ children, title }) {
                         </div>
                     </div>
 
-                    {/* Categories - only show for email folders */}
-                    {!activeSection && (
-                        <div className="h-12 bg-white border-b border-gray-200 flex items-center px-6 gap-4">
-                            {categories.map((category) => (
-                                <Category
-                                    key={category.id}
-                                    icon={category.icon}
-                                    name={category.name}
-                                    count={category.count}
-                                    isActive={activeCategory === category.id}
-                                    onClick={() => handleCategoryClick(category.id)}
-                                />
-                            ))}
-                        </div>
-                    )}
-
-                    {/* Email Content Area */}
+                    {/* Content Area with AI Panel */}
                     <div className="flex-1 flex overflow-hidden">
+                        {/* Show AI Panel maximized - covers entire email area */}
+                        {isAIPanelMaximized && isAIPanelVisible && activeSection !== 'ai-assistant' ? (
+                            <AIPanel 
+                                activeEmail={activeEmail}
+                                onToggle={handleAIPanelToggle}
+                                onMaximize={handleAIPanelMaximize}
+                                isMaximized={isAIPanelMaximized}
+                                className="flex-1"
+                            />
+                        ) : (
+                            <>
+                                {/* Left Content Area - only show when AI panel is not maximized */}
+                                <div className="flex-1 flex flex-col">
+                                    {/* Categories - only show for email folders */}
+                                    {!activeSection && (
+                                        <div className="h-12 bg-white border-b border-gray-200 flex items-center px-6 gap-4">
+                                            {categories.map((category) => (
+                                                <Category
+                                                    key={category.id}
+                                                    icon={category.icon}
+                                                    name={category.name}
+                                                    count={category.count}
+                                                    isActive={activeCategory === category.id}
+                                                    onClick={() => handleCategoryClick(category.id)}
+                                                />
+                                            ))}
+                                        </div>
+                                    )}
+
+                                    {/* Email Content Area */}
+                                    <div className="flex-1 flex overflow-hidden">
                         {/* Show AI & Tools section content */}
                         {activeSection ? (
                             renderSectionContent()
@@ -1122,17 +1148,22 @@ export default function AppLayout({ children, title }) {
                                 </>
                             )
                         )}
+                            </div>
+                        </div>
+
+                        {/* AI Assistant Section - show when visible, not maximized, and not in AI Assistant section */}
+                        {isAIPanelVisible && !isAIPanelMaximized && activeSection !== 'ai-assistant' && (
+                            <AIPanel 
+                                activeEmail={activeEmail}
+                                onToggle={handleAIPanelToggle}
+                                onMaximize={handleAIPanelMaximize}
+                                isMaximized={isAIPanelMaximized}
+                            />
+                        )}
+                            </>
+                        )}
                     </div>
                 </div>
-
-                {/* AI Assistant Section - show when visible and not in AI Assistant section */}
-                {isAIPanelVisible && activeSection !== 'ai-assistant' && (
-                    <AIPanel 
-                        activeEmail={activeEmail}
-                        onToggle={handleAIPanelToggle}
-                        onMaximize={() => handleSectionClick('ai-assistant')}
-                    />
-                )}
             </div>
 
             {/* New Email Modal */}
