@@ -44,20 +44,9 @@ const AIChatMessage = ({
                             <button 
                                 className="p-1 text-gray-400 hover:text-gray-600 rounded"
                                 title="Copy message"
+                                onClick={() => navigator.clipboard.writeText(content)}
                             >
                                 <i className="fas fa-copy text-xs"></i>
-                            </button>
-                            <button 
-                                className="p-1 text-gray-400 hover:text-gray-600 rounded"
-                                title="Thumbs up"
-                            >
-                                <i className="fas fa-thumbs-up text-xs"></i>
-                            </button>
-                            <button 
-                                className="p-1 text-gray-400 hover:text-gray-600 rounded"
-                                title="Thumbs down"
-                            >
-                                <i className="fas fa-thumbs-down text-xs"></i>
                             </button>
                         </div>
                     )}
