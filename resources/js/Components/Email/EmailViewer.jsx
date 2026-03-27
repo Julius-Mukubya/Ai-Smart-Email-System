@@ -105,36 +105,7 @@ const EmailViewer = ({
                 <div className="p-6">
                     <div className="prose max-w-none">
                         <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
-                            {email.preview}
-                            
-                            {/* Extended content for demo */}
-                            {email.id === 1 && (
-                                <>
-                                    {"\n\n"}
-                                    {"Thank you for your time and I look forward to hearing from everyone soon."}
-                                    {"\n\n"}
-                                    {"Please find the agenda attached for your review."}
-                                    {"\n\n"}
-                                    {"Best regards,"}
-                                    {"\n"}
-                                    {email.sender.name}
-                                </>
-                            )}
-                            
-                            {email.id === 2 && (
-                                <>
-                                    {"\n\n"}
-                                    {"Key metrics from this campaign:"}
-                                    {"\n"}
-                                    {"• Open Rate: 25.3%"}
-                                    {"\n"}
-                                    {"• Click-through Rate: 8.1%"}
-                                    {"\n"}
-                                    {"• Conversion Rate: 2.4%"}
-                                    {"\n\n"}
-                                    {"This represents a 15% improvement over our previous campaign."}
-                                </>
-                            )}
+                            {email.body || email.preview}
                         </p>
                     </div>
 

@@ -489,259 +489,56 @@ export default function AppLayout({ children, title }) {
 
     const handleEmailSaveDraft = (emailData) => {
         console.log('Saving draft:', emailData);
-        // Here you would typically save the draft via API
-        // For now, just log the data
     };
 
-    // Sample email data for different folders
-    const allEmailData = {
-        inbox: [
-            {
-                id: 1,
-                sender: { name: 'Sarah Johnson', email: 'sarah@company.com', avatar: null },
-                subject: 'Quarterly Report Meeting',
-                preview: 'Hi team, I wanted to schedule our quarterly report meeting for next week. Please let me know your availability...',
-                aiSummary: 'Meeting request for quarterly report next week. Requires team availability confirmation.',
-                time: '2 min ago',
-                isRead: false,
-                isStarred: true,
-                hasAttachment: true
-            },
-            {
-                id: 2,
-                sender: { name: 'Marketing Team', email: 'marketing@company.com', avatar: null },
-                subject: 'New Campaign Results',
-                preview: 'The latest email campaign has shown excellent results with a 25% open rate and 8% click-through rate...',
-                aiSummary: 'Campaign performance: 25% open rate, 8% CTR, 15% improvement over previous campaign.',
-                time: '1 hour ago',
-                isRead: false,
-                isStarred: false,
-                hasAttachment: false
-            },
-            {
-                id: 3,
-                sender: { name: 'John Smith', email: 'john@client.com', avatar: null },
-                subject: 'Project Update',
-                preview: 'I wanted to give you a quick update on the project progress. We are currently ahead of schedule...',
-                aiSummary: 'Project status update: ahead of schedule, positive progress report.',
-                time: '3 hours ago',
-                isRead: true,
-                isStarred: false,
-                hasAttachment: false
-            },
-            {
-                id: 4,
-                sender: { name: 'AI Assistant', email: 'ai@aomail.com', avatar: null },
-                subject: 'Daily Email Summary',
-                preview: 'Here is your daily email summary: 12 new emails, 3 important messages, 2 meeting requests...',
-                time: '6 hours ago',
-                isRead: true,
-                isStarred: true,
-                hasAttachment: false
-            },
-            {
-                id: 5,
-                sender: { name: 'Support Team', email: 'support@service.com', avatar: null },
-                subject: 'Ticket #12345 Resolved',
-                preview: 'Your support ticket has been resolved. Thank you for your patience while we worked on this issue...',
-                aiSummary: 'Support ticket #12345 resolved successfully. Issue fixed.',
-                time: '1 day ago',
-                isRead: true,
-                isStarred: false,
-                hasAttachment: false
-            }
-        ],
-        sent: [
-            {
-                id: 101,
-                sender: { name: 'You', email: 'you@aomail.com', avatar: null },
-                subject: 'Re: Project Timeline',
-                preview: 'Thanks for the update. The timeline looks good. Let me know if you need any additional resources...',
-                aiSummary: 'Response confirming project timeline and offering additional support.',
-                time: '1 hour ago',
-                isRead: true, // Sent emails are typically "read" by default
-                isStarred: false,
-                hasAttachment: false
-            },
-            {
-                id: 102,
-                sender: { name: 'You', email: 'you@aomail.com', avatar: null },
-                subject: 'Meeting Follow-up',
-                preview: 'Following up on our meeting yesterday. Here are the action items we discussed...',
-                aiSummary: 'Meeting follow-up with action items and next steps.',
-                time: '2 days ago',
-                isRead: true, // Sent emails are typically "read" by default
-                isStarred: false,
-                hasAttachment: true
-            },
-            {
-                id: 103,
-                sender: { name: 'You', email: 'you@aomail.com', avatar: null },
-                subject: 'Weekly Report',
-                preview: 'Please find attached the weekly progress report for your review...',
-                time: '3 days ago',
-                isRead: false, // Maybe not confirmed as delivered/read by recipient
-                isStarred: true,
-                hasAttachment: true
-            }
-        ],
-        drafts: [
-            {
-                id: 201,
-                sender: { name: 'You', email: 'you@aomail.com', avatar: null },
-                subject: 'Draft: Budget Proposal',
-                preview: 'I am writing to propose the budget for the upcoming quarter...',
-                aiSummary: 'Draft budget proposal for next quarter review.',
-                time: '3 hours ago',
-                isRead: false, // Drafts are typically unread/unfinished
-                isStarred: false,
-                hasAttachment: false
-            },
-            {
-                id: 202,
-                sender: { name: 'You', email: 'you@aomail.com', avatar: null },
-                subject: 'Draft: Team Meeting Agenda',
-                preview: 'Agenda for next week team meeting: 1. Project updates 2. Budget review...',
-                time: '1 day ago',
-                isRead: true, // This draft has been reviewed
-                isStarred: false,
-                hasAttachment: false
-            },
-            {
-                id: 203,
-                sender: { name: 'You', email: 'you@aomail.com', avatar: null },
-                subject: 'Draft: Client Presentation',
-                preview: 'Thank you for considering our proposal. We are excited to present our solution...',
-                aiSummary: 'Draft client presentation with solution overview.',
-                time: '2 days ago',
-                isRead: false, // Unfinished draft
-                isStarred: false,
-                hasAttachment: true
-            }
-        ],
-        archive: [
-            {
-                id: 301,
-                sender: { name: 'HR Department', email: 'hr@company.com', avatar: null },
-                subject: 'Annual Review Completed',
-                preview: 'Your annual performance review has been completed and filed...',
-                aiSummary: 'Annual performance review completion notification.',
-                time: '1 week ago',
-                isRead: true,
-                isStarred: false,
-                hasAttachment: false
-            },
-            {
-                id: 302,
-                sender: { name: 'Finance Team', email: 'finance@company.com', avatar: null },
-                subject: 'Q3 Expense Report',
-                preview: 'Your Q3 expense report has been processed and approved...',
-                time: '2 weeks ago',
-                isRead: false, // Archived but never read
-                isStarred: true,
-                hasAttachment: true
-            }
-        ],
-        trash: [
-            {
-                id: 401,
-                sender: { name: 'Spam Sender', email: 'spam@example.com', avatar: null },
-                subject: 'You have won $1,000,000!',
-                preview: 'Congratulations! You have been selected as our lucky winner...',
-                time: '3 days ago',
-                isRead: false,
-                isStarred: false,
-                hasAttachment: false
-            },
-            {
-                id: 402,
-                sender: { name: 'Newsletter', email: 'news@oldsite.com', avatar: null },
-                subject: 'Unsubscribe Confirmation',
-                preview: 'You have been successfully unsubscribed from our mailing list...',
-                time: '1 week ago',
-                isRead: true, // Read before deleting
-                isStarred: false,
-                hasAttachment: false
-            }
-        ],
-        starred: [
-            {
-                id: 1, // Same as inbox email 1
-                sender: { name: 'Sarah Johnson', email: 'sarah@company.com', avatar: null },
-                subject: 'Quarterly Report Meeting',
-                preview: 'Hi team, I wanted to schedule our quarterly report meeting for next week. Please let me know your availability...',
-                aiSummary: 'Meeting request for quarterly report next week. Requires team availability confirmation.',
-                time: '2 min ago',
-                isRead: false,
-                isStarred: true,
-                hasAttachment: true
-            },
-            {
-                id: 4, // Same as inbox email 4
-                sender: { name: 'AI Assistant', email: 'ai@aomail.com', avatar: null },
-                subject: 'Daily Email Summary',
-                preview: 'Here is your daily email summary: 12 new emails, 3 important messages, 2 meeting requests...',
-                time: '6 hours ago',
-                isRead: true,
-                isStarred: true,
-                hasAttachment: false
-            },
-            {
-                id: 103, // From sent folder
-                sender: { name: 'You', email: 'you@aomail.com', avatar: null },
-                subject: 'Weekly Report',
-                preview: 'Please find attached the weekly progress report for your review...',
-                time: '3 days ago',
-                isRead: false,
-                isStarred: true,
-                hasAttachment: true
-            },
-            {
-                id: 302, // From archive folder
-                sender: { name: 'Finance Team', email: 'finance@company.com', avatar: null },
-                subject: 'Q3 Expense Report',
-                preview: 'Your Q3 expense report has been processed and approved...',
-                time: '2 weeks ago',
-                isRead: false,
-                isStarred: true,
-                hasAttachment: true
-            }
-        ]
-    };
+    // Gmail state
+    const [gmailConnected, setGmailConnected] = React.useState(false);
+    const [emails, setEmails] = React.useState([]);
+    const [emailsLoading, setEmailsLoading] = React.useState(false);
+
+    // Check Gmail connection on mount
+    React.useEffect(() => {
+        axios.get('/gmail/status').then(res => {
+            setGmailConnected(res.data.connected);
+        }).catch(() => setGmailConnected(false));
+    }, []);
+
+    // Fetch emails when folder changes or Gmail connects
+    React.useEffect(() => {
+        if (!gmailConnected || !activeFolder) return;
+        setEmailsLoading(true);
+        axios.get('/gmail/emails', { params: { folder: activeFolder } })
+            .then(res => setEmails(res.data.emails || []))
+            .catch(() => setEmails([]))
+            .finally(() => setEmailsLoading(false));
+    }, [activeFolder, gmailConnected]);
 
     // Get current folder emails
-    const currentFolderEmails = allEmailData[activeFolder] || [];
+    const currentFolderEmails = emails;
 
     // Filter emails based on active category
     const getFilteredEmails = () => {
         switch (activeCategory) {
-            case 'read':
-                return currentFolderEmails.filter(email => email.isRead);
-            case 'unread':
-                return currentFolderEmails.filter(email => !email.isRead);
-            case 'all':
-            default:
-                return currentFolderEmails;
+            case 'read':   return currentFolderEmails.filter(e => e.isRead);
+            case 'unread': return currentFolderEmails.filter(e => !e.isRead);
+            default:       return currentFolderEmails;
         }
     };
 
     const filteredEmails = getFilteredEmails();
 
-    // Calculate category counts based on current folder
-    const allCount = currentFolderEmails.length;
-    const readCount = currentFolderEmails.filter(email => email.isRead).length;
-    const unreadCount = currentFolderEmails.filter(email => !email.isRead).length;
+    const allCount    = currentFolderEmails.length;
+    const readCount   = currentFolderEmails.filter(e => e.isRead).length;
+    const unreadCount = currentFolderEmails.filter(e => !e.isRead).length;
 
-    // Calculate folder counts
     const folderCounts = {
-        inbox: allEmailData.inbox.filter(email => !email.isRead).length, // Unread count for inbox
-        sent: allEmailData.sent.length,
-        drafts: allEmailData.drafts.length,
-        archive: allEmailData.archive.length,
-        trash: allEmailData.trash.length,
-        starred: allEmailData.starred.length
+        inbox:   unreadCount,
+        sent:    0,
+        drafts:  0,
+        archive: 0,
+        trash:   0,
+        starred: 0,
     };
-    // Sample notifications data
     const sampleNotifications = [
         {
             title: "New email from Sarah Johnson",
@@ -1035,13 +832,36 @@ export default function AppLayout({ children, title }) {
                                     </div>
                                     {/* Full Width Email List Content */}
                                     <div className="flex-1 overflow-y-auto">
-                                        <EmailList 
-                                            emails={filteredEmails}
-                                            selectedEmails={selectedEmails}
-                                            onEmailSelect={handleEmailSelect}
-                                            onEmailClick={handleEmailClick}
-                                            activeEmailId={activeEmailId}
-                                        />
+                                        {!gmailConnected ? (
+                                            <div className="flex flex-col items-center justify-center h-full py-16 text-center px-8">
+                                                <div className="w-16 h-16 bg-indigo-50 rounded-full flex items-center justify-center mb-4">
+                                                    <i className="fab fa-google text-2xl text-indigo-600"></i>
+                                                </div>
+                                                <h3 className="text-lg font-semibold text-gray-900 mb-2">Connect your Gmail</h3>
+                                                <p className="text-sm text-gray-500 mb-6">Link your Gmail account to start reading and sending real emails.</p>
+                                                <a
+                                                    href="/auth/google"
+                                                    className="px-5 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors"
+                                                >
+                                                    <i className="fab fa-google mr-2"></i>Connect Gmail
+                                                </a>
+                                            </div>
+                                        ) : emailsLoading ? (
+                                            <div className="flex items-center justify-center h-full py-16">
+                                                <div className="flex flex-col items-center gap-3 text-gray-400">
+                                                    <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                                                    <span className="text-sm">Loading emails...</span>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <EmailList
+                                                emails={filteredEmails}
+                                                selectedEmails={selectedEmails}
+                                                onEmailSelect={handleEmailSelect}
+                                                onEmailClick={handleEmailClick}
+                                                activeEmailId={activeEmailId}
+                                            />
+                                        )}
                                     </div>
                                 </div>
                             ) : (
@@ -1119,13 +939,19 @@ export default function AppLayout({ children, title }) {
                                         </div>
                                         {/* Email List Content */}
                                         <div className="flex-1 overflow-y-auto">
-                                            <EmailList 
-                                                emails={filteredEmails}
-                                                selectedEmails={selectedEmails}
-                                                onEmailSelect={handleEmailSelect}
-                                                onEmailClick={handleEmailClick}
-                                                activeEmailId={activeEmailId}
-                                            />
+                                            {emailsLoading ? (
+                                                <div className="flex items-center justify-center h-full py-16">
+                                                    <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                                                </div>
+                                            ) : (
+                                                <EmailList
+                                                    emails={filteredEmails}
+                                                    selectedEmails={selectedEmails}
+                                                    onEmailSelect={handleEmailSelect}
+                                                    onEmailClick={handleEmailClick}
+                                                    activeEmailId={activeEmailId}
+                                                />
+                                            )}
                                         </div>
                                     </div>
 
