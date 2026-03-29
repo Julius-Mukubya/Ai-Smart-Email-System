@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, usePage } from '@inertiajs/react';
 import React from 'react';
 import Button from '../Components/UI/Button';
 import SidebarItem from '../Components/UI/SidebarItem';
@@ -560,11 +560,8 @@ export default function AppLayout({ children, title }) {
         }
     ];
 
-    const sampleUser = {
-        name: "John Doe",
-        email: "john.doe@aomail.com",
-        avatar: null
-    };
+    const { auth } = usePage().props;
+    const currentUser = auth?.user ?? { name: 'User', email: '', plan: 'free' };
 
     // Sample categories data with dynamic counts
     const categories = [
@@ -600,7 +597,7 @@ export default function AppLayout({ children, title }) {
                     </div>
                     
                     {/* Navigation Items */}
-                    <nav className="flex-1 px-4">
+                    <nav className="flex-1 px-4 overflow-y-auto pb-4">
                         <div className="space-y-1">
                             <SidebarItem 
                                 icon="fas fa-inbox" 
@@ -682,6 +679,26 @@ export default function AppLayout({ children, title }) {
                                 onClick={() => handleSectionClick('settings')}
                             />
                         </div>
+
+                        {/* Plan badge */}
+                        <div className="mt-4 mx-1 p-3 bg-gray-50 rounded-xl border border-gray-200">
+                            <div className="flex items-center justify-between mb-1">
+                                <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">Your plan</span>
+                                <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
+                                    currentUser.plan === 'pro' ? 'bg-indigo-100 text-indigo-700' :
+                                    currentUser.plan === 'business' ? 'bg-purple-100 text-purple-700' :
+                                    currentUser.plan === 'enterprise' ? 'bg-gray-800 text-white' :
+                                    'bg-gray-200 text-gray-600'
+                                }`}>
+                                    {currentUser.plan ? currentUser.plan.charAt(0).toUpperCase() + currentUser.plan.slice(1) : 'Free'}
+                                </span>
+                            </div>
+                            {(currentUser.plan === 'free' || !currentUser.plan) && (
+                                <a href="/pricing" className="text-xs text-indigo-600 hover:text-indigo-700 font-medium">
+                                    Upgrade plan →
+                                </a>
+                            )}
+                        </div>
                     </nav>
                 </div>
 
@@ -713,10 +730,12 @@ export default function AppLayout({ children, title }) {
                                 onMarkAllRead={() => console.log('Mark all read')}
                             />
                             <UserProfile 
-                                user={sampleUser}
-                                onProfileClick={() => console.log('Profile clicked')}
-                                onSettingsClick={() => console.log('Settings clicked')}
-                                onLogoutClick={() => console.log('Logout clicked')}
+                                user={currentUser}
+                                onProfileClick={() => window.location.href = '/profile'}
+                                onSettingsClick={() => handleSectionClick('settings')}
+                                onLogoutClick={() => {
+                                    axios.post('/logout').then(() => window.location.href = '/login');
+                                }}
                             />
                         </div>
                     </div>
@@ -966,9 +985,22 @@ export default function AppLayout({ children, title }) {
                                         />
                                         
                                         {/* Email Content */}
-                                        <EmailViewer 
+                                        <EmailViewer
                                             email={activeEmail}
                                             className="flex-1 min-h-0"
+                                            onEmailUpdate={(updated) => {
+                                                setEmails(prev => prev.map(e => e.id === updated.id ? updated : e));
+                                                setOpenEmails(prev => prev.map(e => e.id === updated.id ? updated : e));
+                                            }}
+                                            onEmailRemove={(id) => {
+                                                setEmails(prev => prev.filter(e => e.id !== id));
+                                                setOpenEmails(prev => {
+                                                    const filtered = prev.filter(e => e.id !== id);
+                                                    setActiveEmailId(filtered.length > 0 ? filtered[0].id : null);
+                                                    return filtered;
+                                                });
+                                                setSelectedEmails(prev => prev.filter(i => i !== id));
+                                            }}
                                         />
                                     </div>
                                 </>

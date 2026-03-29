@@ -6,13 +6,26 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
+use GuzzleHttp\Client;
 
 class GoogleController extends Controller
 {
+    private function socialiteDriver()
+    {
+        // Disable SSL verification for local dev (Avast intercepts SSL)
+        return Socialite::driver('google')->setHttpClient(
+            new Client(['verify' => false])
+        );
+    }
+
     // Redirect to Google OAuth
     public function redirect()
     {
-        return Socialite::driver('google')
+        session(['google_oauth_user_id' => Auth::id()]);
+        session()->save();
+
+        return $this->socialiteDriver()
+            ->stateless()
             ->scopes([
                 'https://www.googleapis.com/auth/gmail.readonly',
                 'https://www.googleapis.com/auth/gmail.send',
@@ -25,17 +38,39 @@ class GoogleController extends Controller
     // Handle Google callback
     public function callback()
     {
-        $googleUser = Socialite::driver('google')->user();
+        try {
+            $googleUser = $this->socialiteDriver()->stateless()->user();
+        } catch (\Exception $e) {
+            \Log::error('Google OAuth callback error: ' . $e->getMessage());
+            return redirect()->route('login')->withErrors(['google' => 'Google authentication failed: ' . $e->getMessage()]);
+        }
 
-        $user = Auth::user();
+        // Try session first, then Auth::user(), then match by email
+        $userId = session('google_oauth_user_id');
+        $user = $userId
+            ? User::find($userId)
+            : Auth::user();
 
-        // Store tokens on the authenticated user
+        if (!$user) {
+            $user = User::where('google_id', $googleUser->getId())
+                ->orWhere('email', $googleUser->getEmail())
+                ->first();
+        }
+
+        if (!$user) {
+            return redirect()->route('login')->withErrors(['google' => 'Could not match your Google account. Please log in first.']);
+        }
+
         $user->update([
-            'google_id'                => $googleUser->getId(),
-            'google_token'             => $googleUser->token,
-            'google_refresh_token'     => $googleUser->refreshToken ?? $user->google_refresh_token,
-            'google_token_expires_at'  => now()->addSeconds($googleUser->expiresIn ?? 3600),
+            'google_id'               => $googleUser->getId(),
+            'google_token'            => $googleUser->token,
+            'google_refresh_token'    => $googleUser->refreshToken ?? $user->google_refresh_token,
+            'google_token_expires_at' => now()->addSeconds($googleUser->expiresIn ?? 3600),
         ]);
+
+        // Re-login the user in case session was lost
+        Auth::login($user, true);
+        session()->forget('google_oauth_user_id');
 
         return redirect()->route('dashboard')->with('success', 'Gmail connected successfully!');
     }

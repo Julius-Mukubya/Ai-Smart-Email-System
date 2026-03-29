@@ -78,4 +78,34 @@ class GmailController extends Controller
             'email'     => $user->email,
         ]);
     }
+
+    // POST /gmail/emails/{id}/action
+    public function action(Request $request, string $id)
+    {
+        $request->validate(['action' => 'required|string']);
+
+        $user = Auth::user();
+        if (!$user->google_token) {
+            return response()->json(['error' => 'Gmail not connected'], 403);
+        }
+
+        $gmail = $this->gmail();
+        $result = match($request->action) {
+            'archive'     => $gmail->archive($id),
+            'trash'       => $gmail->trash($id),
+            'untrash'     => $gmail->untrash($id),
+            'spam'        => $gmail->markSpam($id),
+            'star'        => $gmail->star($id),
+            'unstar'      => $gmail->unstar($id),
+            'read'        => $gmail->markRead($id),
+            'unread'      => $gmail->markUnread($id),
+            default       => false,
+        };
+
+        if (!$result) {
+            return response()->json(['error' => 'Action failed'], 500);
+        }
+
+        return response()->json(['success' => true]);
+    }
 }

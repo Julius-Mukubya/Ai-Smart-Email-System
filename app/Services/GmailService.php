@@ -16,11 +16,15 @@ class GmailService
         $this->refreshTokenIfNeeded();
     }
 
-    // Refresh access token if expired
+    // Refresh access token if expired or expiring within 5 minutes
     protected function refreshTokenIfNeeded(): void
     {
         if (!$this->user->google_refresh_token) return;
-        if ($this->user->google_token_expires_at && now()->lt($this->user->google_token_expires_at)) return;
+
+        $expiresAt = $this->user->google_token_expires_at;
+        $needsRefresh = !$expiresAt || now()->addMinutes(5)->gte($expiresAt);
+
+        if (!$needsRefresh) return;
 
         $response = Http::withoutVerifying()->post('https://oauth2.googleapis.com/token', [
             'client_id'     => config('services.google.client_id'),
@@ -107,7 +111,64 @@ class GmailService
         return $res->successful();
     }
 
-    // Parse Gmail API message into our format
+    // Modify labels (archive, star, trash, spam, read/unread)
+    public function modifyLabels(string $messageId, array $addLabels = [], array $removeLabels = []): bool
+    {
+        $res = Http::withoutVerifying()
+            ->withHeaders($this->headers())
+            ->post("{$this->baseUrl}/messages/{$messageId}/modify", [
+                'addLabelIds'    => $addLabels,
+                'removeLabelIds' => $removeLabels,
+            ]);
+
+        return $res->successful();
+    }
+
+    public function archive(string $messageId): bool
+    {
+        return $this->modifyLabels($messageId, [], ['INBOX']);
+    }
+
+    public function trash(string $messageId): bool
+    {
+        $res = Http::withoutVerifying()
+            ->withHeaders($this->headers())
+            ->post("{$this->baseUrl}/messages/{$messageId}/trash");
+        return $res->successful();
+    }
+
+    public function untrash(string $messageId): bool
+    {
+        $res = Http::withoutVerifying()
+            ->withHeaders($this->headers())
+            ->post("{$this->baseUrl}/messages/{$messageId}/untrash");
+        return $res->successful();
+    }
+
+    public function markSpam(string $messageId): bool
+    {
+        return $this->modifyLabels($messageId, ['SPAM'], ['INBOX']);
+    }
+
+    public function star(string $messageId): bool
+    {
+        return $this->modifyLabels($messageId, ['STARRED'], []);
+    }
+
+    public function unstar(string $messageId): bool
+    {
+        return $this->modifyLabels($messageId, [], ['STARRED']);
+    }
+
+    public function markRead(string $messageId): bool
+    {
+        return $this->modifyLabels($messageId, [], ['UNREAD']);
+    }
+
+    public function markUnread(string $messageId): bool
+    {
+        return $this->modifyLabels($messageId, ['UNREAD'], []);
+    }
     protected function parseMessage(array $msg, bool $withBody = false): array
     {
         $headers = collect($msg['payload']['headers'] ?? []);

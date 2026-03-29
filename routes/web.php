@@ -6,6 +6,8 @@ use App\Http\Controllers\AIChatController;
 use App\Http\Controllers\GmailController;
 use App\Http\Controllers\Auth\GoogleController;
 
+use App\Http\Controllers\PricingController;
+
 Route::get('/', function () {
     return Inertia::render('Welcome');
 });
@@ -19,6 +21,9 @@ Route::middleware('auth')->group(function () {
 
 // Protected app routes
 Route::middleware(['auth'])->group(function () {
+    Route::get('/pricing', [PricingController::class, 'index'])->name('pricing');
+    Route::post('/pricing/select', [PricingController::class, 'select'])->name('pricing.select');
+
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
     })->name('dashboard');
@@ -30,6 +35,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/gmail/emails', [GmailController::class, 'index'])->name('gmail.emails');
     Route::get('/gmail/emails/{id}', [GmailController::class, 'show'])->name('gmail.show');
     Route::post('/gmail/send', [GmailController::class, 'send'])->name('gmail.send');
+    Route::post('/gmail/emails/{id}/action', [GmailController::class, 'action'])->name('gmail.action');
 
     Route::get('/profile', [\App\Http\Controllers\ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [\App\Http\Controllers\ProfileController::class, 'update'])->name('profile.update');

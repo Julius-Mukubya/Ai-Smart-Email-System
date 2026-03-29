@@ -22,6 +22,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'plan',
+        'plan_selected_at',
         'google_id',
         'google_token',
         'google_refresh_token',
