@@ -22,7 +22,8 @@ export default function AppLayout({ children, title }) {
     const [activeSection, setActiveSection] = React.useState(null); // For AI & Tools sections
     const [isAIPanelVisible, setIsAIPanelVisible] = React.useState(true); // For AI panel visibility
     const [isAIPanelMaximized, setIsAIPanelMaximized] = React.useState(false); // For AI panel maximized state
-    const [isNewEmailModalOpen, setIsNewEmailModalOpen] = React.useState(false); // For new email modal
+    const [isNewEmailModalOpen, setIsNewEmailModalOpen] = React.useState(false);
+    const [viewingEmail, setViewingEmail] = React.useState(null); // email viewer modal
 
     const handleEmailSelect = (email, isSelected) => {
         if (isSelected) {
@@ -73,20 +74,7 @@ export default function AppLayout({ children, title }) {
     };
 
     const handleEmailClick = (email) => {
-        // Add email to selection if not already selected
-        setSelectedEmails(prev => {
-            if (prev.includes(email.id)) return prev; // Already selected
-            return [...prev, email.id];
-        });
-        
-        // Add email to open tabs if not already open
-        setOpenEmails(prev => {
-            if (prev.find(openEmail => openEmail.id === email.id)) return prev; // Already open
-            return [...prev, email];
-        });
-        
-        // Set as active email (always do this when clicking)
-        setActiveEmailId(email.id);
+        setViewingEmail(email);
     };
 
     const handleTabClick = (email) => {
@@ -777,248 +765,96 @@ export default function AppLayout({ children, title }) {
                         {activeSection ? (
                             renderSectionContent()
                         ) : (
-                            /* Conditional Layout based on email selection */
-                            !activeEmail ? (
-                                /* Full Width Email List when no email selected */
-                                <div className="flex-1 bg-white flex flex-col">
-                                    {/* Email List Header */}
-                                    <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
-                                        <div className="flex items-center gap-3">
-                                            {/* Select All Checkbox */}
-                                            <input 
-                                                type="checkbox" 
-                                                checked={selectAll}
-                                                className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
-                                                onChange={(e) => handleSelectAll(e.target.checked)}
-                                            />
-                                            
-                                            {/* Refresh Button */}
-                                            <button 
-                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                onClick={() => console.log('Refresh clicked')}
-                                                title="Refresh"
-                                            >
-                                                <i className="fas fa-sync-alt text-sm"></i>
+                            <div className="flex-1 bg-white flex flex-col">
+                                {/* Header bar */}
+                                <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4 flex-shrink-0">
+                                    <div className="flex items-center gap-3">
+                                        {viewingEmail ? (
+                                            <button onClick={() => setViewingEmail(null)}
+                                                className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900">
+                                                <i className="fas fa-arrow-left text-sm"></i>
+                                                Back
                                             </button>
-                                        </div>
-                                        
-                                        <div className="flex items-center gap-2">
-                                            {/* Archive Button */}
-                                            <button 
-                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                onClick={() => console.log('Archive clicked')}
-                                                title="Archive"
-                                            >
-                                                <i className="fas fa-archive text-sm"></i>
-                                            </button>
-                                            
-                                            {/* Report Spam Button */}
-                                            <button 
-                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                onClick={() => console.log('Report spam clicked')}
-                                                title="Report Spam"
-                                            >
-                                                <i className="fas fa-exclamation-triangle text-sm"></i>
-                                            </button>
-                                            
-                                            {/* Delete Button */}
-                                            <button 
-                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                onClick={() => console.log('Delete clicked')}
-                                                title="Delete"
-                                            >
-                                                <i className="fas fa-trash text-sm"></i>
-                                            </button>
-                                            
-                                            {/* Mark as Read Button */}
-                                            <button 
-                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                onClick={() => console.log('Mark as read clicked')}
-                                                title="Mark as Read"
-                                            >
-                                                <i className="fas fa-envelope-open text-sm"></i>
-                                            </button>
-                                            
-                                            {/* More Actions Dropdown */}
-                                            <button 
-                                                className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                onClick={() => console.log('More actions clicked')}
-                                                title="More Actions"
-                                            >
-                                                <i className="fas fa-ellipsis-v text-sm"></i>
-                                            </button>
-                                        </div>
-                                    </div>
-                                    {/* Full Width Email List Content */}
-                                    <div className="flex-1 overflow-y-auto">
-                                        {!gmailConnected ? (
-                                            <div className="flex flex-col items-center justify-center h-full py-16 text-center px-8">
-                                                <div className="w-16 h-16 bg-indigo-50 rounded-full flex items-center justify-center mb-4">
-                                                    <i className="fab fa-google text-2xl text-indigo-600"></i>
-                                                </div>
-                                                <h3 className="text-lg font-semibold text-gray-900 mb-2">Connect your Gmail</h3>
-                                                <p className="text-sm text-gray-500 mb-6">Link your Gmail account to start reading and sending real emails.</p>
-                                                <a
-                                                    href="/auth/google"
-                                                    className="px-5 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors"
-                                                >
-                                                    <i className="fab fa-google mr-2"></i>Connect Gmail
-                                                </a>
-                                            </div>
-                                        ) : emailsLoading ? (
-                                            <div className="flex items-center justify-center h-full py-16">
-                                                <div className="flex flex-col items-center gap-3 text-gray-400">
-                                                    <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-                                                    <span className="text-sm">Loading emails...</span>
-                                                </div>
-                                            </div>
                                         ) : (
-                                            <EmailList
-                                                emails={filteredEmails}
-                                                selectedEmails={selectedEmails}
-                                                onEmailSelect={handleEmailSelect}
-                                                onEmailClick={handleEmailClick}
-                                                activeEmailId={activeEmailId}
-                                            />
-                                        )}
-                                    </div>
-                                </div>
-                            ) : (
-                                /* Split View when email is selected */
-                                <>
-                                    {/* Email List Section */}
-                                    <div className="w-96 bg-white border-r border-gray-200 flex flex-col">
-                                        {/* Email List Header */}
-                                        <div className="h-12 border-b border-gray-200 flex items-center justify-between px-4">
-                                            <div className="flex items-center gap-3">
-                                                {/* Select All Checkbox */}
-                                                <input 
-                                                    type="checkbox" 
-                                                    checked={selectAll}
+                                            <>
+                                                <input type="checkbox" checked={selectAll}
                                                     className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
-                                                    onChange={(e) => handleSelectAll(e.target.checked)}
-                                                />
-                                                
-                                                {/* Refresh Button */}
-                                                <button 
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    onClick={() => console.log('Refresh clicked')}
-                                                    title="Refresh"
-                                                >
+                                                    onChange={(e) => handleSelectAll(e.target.checked)} />
+                                                <button className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded" title="Refresh"
+                                                    onClick={() => { setEmails([]); setEmailsLoading(true); axios.get('/gmail/emails', { params: { folder: activeFolder } }).then(r => setEmails(r.data.emails || [])).finally(() => setEmailsLoading(false)); }}>
                                                     <i className="fas fa-sync-alt text-sm"></i>
                                                 </button>
-                                            </div>
-                                            
-                                            <div className="flex items-center gap-2">
-                                                {/* Archive Button */}
-                                                <button 
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    onClick={() => console.log('Archive clicked')}
-                                                    title="Archive"
-                                                >
-                                                    <i className="fas fa-archive text-sm"></i>
-                                                </button>
-                                                
-                                                {/* Report Spam Button */}
-                                                <button 
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    onClick={() => console.log('Report spam clicked')}
-                                                    title="Report Spam"
-                                                >
-                                                    <i className="fas fa-exclamation-triangle text-sm"></i>
-                                                </button>
-                                                
-                                                {/* Delete Button */}
-                                                <button 
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    onClick={() => console.log('Delete clicked')}
-                                                    title="Delete"
-                                                >
-                                                    <i className="fas fa-trash text-sm"></i>
-                                                </button>
-                                                
-                                                {/* Mark as Read Button */}
-                                                <button 
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    onClick={() => console.log('Mark as read clicked')}
-                                                    title="Mark as Read"
-                                                >
-                                                    <i className="fas fa-envelope-open text-sm"></i>
-                                                </button>
-                                                
-                                                {/* More Actions Dropdown */}
-                                                <button 
-                                                    className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
-                                                    onClick={() => console.log('More actions clicked')}
-                                                    title="More Actions"
-                                                >
-                                                    <i className="fas fa-ellipsis-v text-sm"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                        {/* Email List Content */}
-                                        <div className="flex-1 overflow-y-auto">
-                                            {emailsLoading ? (
-                                                <div className="flex items-center justify-center h-full py-16">
-                                                    <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-                                                </div>
-                                            ) : (
-                                                <EmailList
-                                                    emails={filteredEmails}
-                                                    selectedEmails={selectedEmails}
-                                                    onEmailSelect={handleEmailSelect}
-                                                    onEmailClick={handleEmailClick}
-                                                    activeEmailId={activeEmailId}
-                                                />
-                                            )}
-                                        </div>
+                                            </>
+                                        )}
                                     </div>
+                                    {!viewingEmail && (
+                                        <div className="flex items-center gap-2">
+                                            <button className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded" title="Archive"><i className="fas fa-archive text-sm"></i></button>
+                                            <button className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded" title="Spam"><i className="fas fa-exclamation-triangle text-sm"></i></button>
+                                            <button className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded" title="Delete"><i className="fas fa-trash text-sm"></i></button>
+                                            <button className="p-1 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded" title="Mark as Read"><i className="fas fa-envelope-open text-sm"></i></button>
+                                        </div>
+                                    )}
+                                </div>
 
-                                    {/* Email Viewer Section */}
-                                    <div className="flex-1 bg-white flex flex-col min-w-0 overflow-hidden h-full">
-                                        {/* Email Tabs */}
-                                        <EmailTabs 
-                                            openEmails={openEmails}
-                                            activeEmailId={activeEmailId}
-                                            onTabClick={handleTabClick}
-                                            onTabClose={handleTabClose}
-                                        />
-                                        
-                                        {/* Email Content */}
+                                {/* Content — list or detail */}
+                                <div className="flex-1 overflow-y-auto">
+                                    {viewingEmail ? (
                                         <EmailViewer
-                                            email={activeEmail}
-                                            className="flex-1 min-h-0"
+                                            email={viewingEmail}
+                                            className="h-full"
                                             onEmailUpdate={(updated) => {
                                                 setEmails(prev => prev.map(e => e.id === updated.id ? updated : e));
-                                                setOpenEmails(prev => prev.map(e => e.id === updated.id ? updated : e));
+                                                setViewingEmail(updated);
                                             }}
                                             onEmailRemove={(id) => {
                                                 setEmails(prev => prev.filter(e => e.id !== id));
-                                                setOpenEmails(prev => {
-                                                    const filtered = prev.filter(e => e.id !== id);
-                                                    setActiveEmailId(filtered.length > 0 ? filtered[0].id : null);
-                                                    return filtered;
-                                                });
-                                                setSelectedEmails(prev => prev.filter(i => i !== id));
+                                                setViewingEmail(null);
                                             }}
                                         />
-                                    </div>
-                                </>
-                            )
+                                    ) : !gmailConnected ? (
+                                        <div className="flex flex-col items-center justify-center h-full py-16 text-center px-8">
+                                            <div className="w-16 h-16 bg-indigo-50 rounded-full flex items-center justify-center mb-4">
+                                                <i className="fab fa-google text-2xl text-indigo-600"></i>
+                                            </div>
+                                            <h3 className="text-lg font-semibold text-gray-900 mb-2">Connect your Gmail</h3>
+                                            <p className="text-sm text-gray-500 mb-6">Link your Gmail account to start reading and sending real emails.</p>
+                                            <a href="/auth/google" className="px-5 py-2.5 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors">
+                                                <i className="fab fa-google mr-2"></i>Connect Gmail
+                                            </a>
+                                        </div>
+                                    ) : emailsLoading ? (
+                                        <div className="flex items-center justify-center h-full py-16">
+                                            <div className="flex flex-col items-center gap-3 text-gray-400">
+                                                <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
+                                                <span className="text-sm">Loading emails...</span>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <EmailList
+                                            emails={filteredEmails}
+                                            selectedEmails={selectedEmails}
+                                            onEmailSelect={handleEmailSelect}
+                                            onEmailClick={handleEmailClick}
+                                            activeEmailId={null}
+                                        />
+                                    )}
+                                </div>
+                            </div>
                         )}
                             </div>
                         </div>
 
-                        {/* AI Assistant Section - show when visible, not maximized, and not in AI Assistant section */}
+                        {/* AI Panel */}
                         {isAIPanelVisible && !isAIPanelMaximized && activeSection !== 'ai-assistant' && (
-                            <AIPanel 
-                                activeEmail={activeEmail}
+                            <AIPanel
+                                activeEmail={viewingEmail}
                                 onToggle={handleAIPanelToggle}
                                 onMaximize={handleAIPanelMaximize}
                                 isMaximized={isAIPanelMaximized}
                             />
                         )}
-                            </>
+                    </>
                         )}
                     </div>
                 </div>
@@ -1031,6 +867,7 @@ export default function AppLayout({ children, title }) {
                 onSend={handleEmailSend}
                 onSaveDraft={handleEmailSaveDraft}
             />
+
         </>
     );
 }

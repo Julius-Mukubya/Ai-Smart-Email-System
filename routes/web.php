@@ -31,6 +31,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/ai/chat', [AIChatController::class, 'chat'])->name('ai.chat');
 
     // Gmail API routes
+    Route::get('/gmail/contacts', [GmailController::class, 'contacts'])->name('gmail.contacts');
     Route::get('/gmail/status', [GmailController::class, 'status'])->name('gmail.status');
     Route::get('/gmail/emails', [GmailController::class, 'index'])->name('gmail.emails');
     Route::get('/gmail/emails/{id}', [GmailController::class, 'show'])->name('gmail.show');

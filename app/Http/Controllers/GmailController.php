@@ -16,16 +16,21 @@ class GmailController extends Controller
     // GET /gmail/emails?folder=inbox
     public function index(Request $request)
     {
-        $user = Auth::user();
+        try {
+            $user = Auth::user();
 
-        if (!$user->google_token) {
-            return response()->json(['error' => 'Gmail not connected', 'connected' => false], 403);
+            if (!$user->google_token) {
+                return response()->json(['error' => 'Gmail not connected', 'connected' => false], 403);
+            }
+
+            $folder = $request->get('folder', 'inbox');
+            $emails = $this->gmail()->getEmails($folder);
+
+            return response()->json(['emails' => $emails, 'connected' => true]);
+        } catch (\Exception $e) {
+            \Log::error('Gmail index error: ' . $e->getMessage());
+            return response()->json(['emails' => [], 'connected' => true, 'error' => $e->getMessage()]);
         }
-
-        $folder  = $request->get('folder', 'inbox');
-        $emails  = $this->gmail()->getEmails($folder);
-
-        return response()->json(['emails' => $emails, 'connected' => true]);
     }
 
     // GET /gmail/emails/{id}
@@ -45,7 +50,7 @@ class GmailController extends Controller
     public function send(Request $request)
     {
         $request->validate([
-            'to'      => 'required|email',
+            'to'      => 'required|string|max:500',
             'subject' => 'required|string|max:500',
             'body'    => 'required|string',
         ]);
@@ -56,17 +61,46 @@ class GmailController extends Controller
             return response()->json(['error' => 'Gmail not connected'], 403);
         }
 
-        $sent = $this->gmail()->sendEmail(
-            $request->to,
-            $request->subject,
-            $request->body
-        );
+        // Extract plain email if "Name <email>" format
+        $to = $request->to;
+        if (preg_match('/<([^>]+)>/', $to, $m)) {
+            $to = $m[1];
+        }
+
+        try {
+            $sent = $this->gmail()->sendEmail(trim($to), $request->subject, $request->body);
+        } catch (\Exception $e) {
+            \Log::error('Send error: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to send: ' . $e->getMessage()], 500);
+        }
 
         if (!$sent) {
             return response()->json(['error' => 'Failed to send email'], 500);
         }
 
         return response()->json(['success' => true]);
+    }
+
+    // GET /gmail/contacts?q=search
+    public function contacts(Request $request)
+    {
+        try {
+            $user = Auth::user();
+            if (!$user->google_token) {
+                return response()->json(['contacts' => []]);
+            }
+
+            $query = $request->get('q', '');
+            if (strlen($query) < 2) {
+                return response()->json(['contacts' => []]);
+            }
+
+            $contacts = $this->gmail()->searchContacts($query);
+            return response()->json(['contacts' => $contacts]);
+        } catch (\Exception $e) {
+            \Log::error('Contacts error: ' . $e->getMessage());
+            return response()->json(['contacts' => []]);
+        }
     }
 
     // GET /gmail/status

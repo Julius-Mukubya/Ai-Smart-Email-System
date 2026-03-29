@@ -177,11 +177,25 @@ const EmailViewer = ({
             {/* Email Body */}
             <div className="flex-1 overflow-y-auto">
                 <div className="p-6">
-                    <div className="prose max-w-none">
-                        <p className="text-gray-700 leading-relaxed whitespace-pre-wrap">
+                    {current.bodyHtml ? (
+                        <iframe
+                            srcDoc={current.bodyHtml}
+                            sandbox="allow-scripts allow-popups"
+                            className="w-full border-0"
+                            style={{ minHeight: '400px' }}
+                            onLoad={(e) => {
+                                try {
+                                    const doc = e.target.contentDocument;
+                                    if (doc) e.target.style.height = doc.documentElement.scrollHeight + 32 + 'px';
+                                } catch {}
+                            }}
+                            title="Email content"
+                        />
+                    ) : (
+                        <p className="text-gray-700 leading-relaxed whitespace-pre-wrap text-sm">
                             {current.body || current.preview}
                         </p>
-                    </div>
+                    )}
 
                     {current.aiSummary && (
                         <div className="mt-8 p-4 bg-gradient-to-r from-purple-50 to-indigo-50 rounded-lg border border-purple-200">

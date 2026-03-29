@@ -10,6 +10,8 @@ class GmailService
     protected string $baseUrl = 'https://gmail.googleapis.com/gmail/v1/users/me';
     protected User $user;
 
+    protected static $tokenCache = [];
+
     public function __construct(User $user)
     {
         $this->user = $user;
@@ -22,7 +24,8 @@ class GmailService
         if (!$this->user->google_refresh_token) return;
 
         $expiresAt = $this->user->google_token_expires_at;
-        $needsRefresh = !$expiresAt || now()->addMinutes(5)->gte($expiresAt);
+        // Only refresh if expired or expiring in next 2 minutes
+        $needsRefresh = !$expiresAt || now()->addMinutes(2)->gte($expiresAt);
 
         if (!$needsRefresh) return;
 
@@ -75,13 +78,12 @@ class GmailService
             $detail = Http::withoutVerifying()
                 ->withHeaders($this->headers())
                 ->get("{$this->baseUrl}/messages/{$msg['id']}", [
-                    'format' => 'metadata',
-                    'metadataHeaders' => ['From', 'To', 'Subject', 'Date'],
+                    'format' => 'full',
                 ]);
 
             if ($detail->failed()) continue;
 
-            $emails[] = $this->parseMessage($detail->json());
+            $emails[] = $this->parseMessage($detail->json(), true);
         }
 
         return $emails;
@@ -98,8 +100,6 @@ class GmailService
 
         return $this->parseMessage($res->json(), true);
     }
-
-    // Send an email
     public function sendEmail(string $to, string $subject, string $body): bool
     {
         $raw = $this->buildRawEmail($to, $subject, $body);
@@ -111,7 +111,84 @@ class GmailService
         return $res->successful();
     }
 
-    // Modify labels (archive, star, trash, spam, read/unread)
+    // Search contacts via Gmail People API
+    public function searchContacts(string $query): array
+    {
+        // Try People API first
+        $res = Http::withoutVerifying()
+            ->withHeaders($this->headers())
+            ->get('https://people.googleapis.com/v1/people:searchContacts', [
+                'query'    => $query,
+                'pageSize' => 8,
+                'readMask' => 'names,emailAddresses',
+            ]);
+
+        if ($res->successful()) {
+            $results = [];
+            foreach ($res->json('results', []) as $result) {
+                $person = $result['person'] ?? [];
+                $name   = $person['names'][0]['displayName'] ?? '';
+                foreach ($person['emailAddresses'] ?? [] as $emailObj) {
+                    $email = $emailObj['value'] ?? '';
+                    if ($email) $results[] = ['name' => $name, 'email' => $email];
+                }
+            }
+            if (!empty($results)) return array_slice($results, 0, 8);
+        }
+
+        // Fallback: extract from recent sent + inbox emails
+        return $this->searchContactsFromMessages($query);
+    }
+
+    protected function searchContactsFromMessages(string $query): array
+    {
+        $seen    = [];
+        $results = [];
+
+        foreach (['SENT', 'INBOX'] as $label) {
+            $listRes = Http::withoutVerifying()
+                ->withHeaders($this->headers())
+                ->get("{$this->baseUrl}/messages", ['labelIds' => $label, 'maxResults' => 50]);
+
+            if ($listRes->failed()) continue;
+
+            foreach ($listRes->json('messages', []) as $msg) {
+                if (count($results) >= 8) break 2;
+
+                $detail = Http::withoutVerifying()
+                    ->withHeaders($this->headers())
+                    ->get("{$this->baseUrl}/messages/{$msg['id']}", [
+                        'format'          => 'metadata',
+                        'metadataHeaders' => ['From', 'To'],
+                    ]);
+
+                if ($detail->failed()) continue;
+
+                $headers = collect($detail->json('payload.headers', []));
+
+                foreach (['From', 'To'] as $headerName) {
+                    $value = $headers->firstWhere('name', $headerName)['value'] ?? '';
+                    if (!$value) continue;
+
+                    // Parse all addresses in the header
+                    preg_match_all('/(?:"?([^"<,\n]+)"?\s*)?<([^>]+)>|([^\s,<>"]+@[^\s,<>"]+)/', $value, $matches, PREG_SET_ORDER);
+
+                    foreach ($matches as $match) {
+                        $name  = trim($match[1] ?? '', " \t\n\r\"");
+                        $email = trim($match[2] ?? $match[3] ?? '');
+
+                        if (!$email || isset($seen[$email])) continue;
+                        if (stripos($email, $query) === false && stripos($name, $query) === false) continue;
+
+                        $seen[$email] = true;
+                        $results[] = ['name' => $name, 'email' => $email];
+                    }
+                }
+            }
+        }
+
+        return array_slice($results, 0, 8);
+    }
     public function modifyLabels(string $messageId, array $addLabels = [], array $removeLabels = []): bool
     {
         $res = Http::withoutVerifying()
@@ -182,7 +259,7 @@ class GmailService
         $senderName  = trim($matches[1] ?? $from, '"');
         $senderEmail = $matches[2] ?? $from;
 
-        $body = '';
+        $body     = ['html' => '', 'plain' => ''];
         if ($withBody) {
             $body = $this->extractBody($msg['payload'] ?? []);
         }
@@ -190,40 +267,53 @@ class GmailService
         $labelIds = $msg['labelIds'] ?? [];
 
         return [
-            'id'          => $msg['id'],
-            'threadId'    => $msg['threadId'] ?? null,
-            'sender'      => ['name' => $senderName, 'email' => $senderEmail, 'avatar' => null],
-            'subject'     => $subject,
-            'preview'     => $msg['snippet'] ?? '',
-            'body'        => $body,
-            'time'        => $this->formatDate($date),
-            'isRead'      => !in_array('UNREAD', $labelIds),
-            'isStarred'   => in_array('STARRED', $labelIds),
+            'id'            => $msg['id'],
+            'threadId'      => $msg['threadId'] ?? null,
+            'sender'        => ['name' => $senderName, 'email' => $senderEmail, 'avatar' => null],
+            'subject'       => $subject,
+            'preview'       => $msg['snippet'] ?? '',
+            'body'          => $body['plain'],
+            'bodyHtml'      => $body['html'],
+            'time'          => $this->formatDate($date),
+            'isRead'        => !in_array('UNREAD', $labelIds),
+            'isStarred'     => in_array('STARRED', $labelIds),
             'hasAttachment' => isset($msg['payload']['parts']) && collect($msg['payload']['parts'])
                 ->contains(fn($p) => isset($p['filename']) && $p['filename'] !== ''),
         ];
     }
 
-    protected function extractBody(array $payload): string
+    protected function extractBody(array $payload): array
     {
-        // Try plain text first, then HTML
-        if (isset($payload['body']['data']) && $payload['body']['size'] > 0) {
-            return base64_decode(strtr($payload['body']['data'], '-_', '+/'));
+        $html  = '';
+        $plain = '';
+
+        $this->walkMimeParts($payload, $html, $plain);
+
+        return [
+            'html'  => $html,
+            'plain' => $plain,
+        ];
+    }
+
+    protected function walkMimeParts(array $part, string &$html, string &$plain): void
+    {
+        $mimeType = $part['mimeType'] ?? '';
+        $data     = $part['body']['data'] ?? '';
+
+        if ($mimeType === 'text/html' && $data) {
+            $html = base64_decode(strtr($data, '-_', '+/'));
+            return;
         }
 
-        foreach ($payload['parts'] ?? [] as $part) {
-            if ($part['mimeType'] === 'text/plain' && isset($part['body']['data'])) {
-                return base64_decode(strtr($part['body']['data'], '-_', '+/'));
-            }
+        if ($mimeType === 'text/plain' && $data && !$html) {
+            $plain = base64_decode(strtr($data, '-_', '+/'));
+            return;
         }
 
-        foreach ($payload['parts'] ?? [] as $part) {
-            if ($part['mimeType'] === 'text/html' && isset($part['body']['data'])) {
-                return base64_decode(strtr($part['body']['data'], '-_', '+/'));
-            }
+        // Recurse into multipart
+        foreach ($part['parts'] ?? [] as $subPart) {
+            $this->walkMimeParts($subPart, $html, $plain);
         }
-
-        return '';
     }
 
     protected function buildRawEmail(string $to, string $subject, string $body): string
