@@ -1,15 +1,14 @@
-import React from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import AIChatMessage from './AIChatMessage';
 
-const AIPanel = ({
+const AIPanel = ({ 
     isOpen = true,
     onToggle = null,
     onMaximize = null,
     activeEmail = null,
-    isMaximized = false,
     className = ""
 }) => {
-    const [messages, setMessages] = React.useState([
+    const [messages, setMessages] = useState([
         {
             id: 1,
             type: 'ai',
@@ -17,82 +16,78 @@ const AIPanel = ({
             timestamp: new Date().toLocaleTimeString()
         }
     ]);
-    const [inputValue, setInputValue] = React.useState('');
-    const [isTyping, setIsTyping] = React.useState(false);
-    const messagesEndRef = React.useRef(null);
+    const [inputValue, setInputValue] = useState('');
+    const [isTyping, setIsTyping] = useState(false);
+    const [error, setError] = useState(null);
 
-    // Auto-scroll to bottom when messages change
-    React.useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages, isTyping]);
+    const handleSendMessage = async () => {
+        if (!inputValue.trim()) return;
 
-    const sendMessage = async (text) => {
-        if (!text.trim()) return;
-
+        // Add user message
         const userMessage = {
             id: Date.now(),
             type: 'user',
-            content: text,
+            content: inputValue,
             timestamp: new Date().toLocaleTimeString()
         };
 
         setMessages(prev => [...prev, userMessage]);
         setInputValue('');
         setIsTyping(true);
+        setError(null);
 
         try {
-            // Include active email context if available
-            const payload = { message: text };
-            if (activeEmail) {
-                payload.context = `Subject: ${activeEmail.subject}\nFrom: ${activeEmail.sender?.name} <${activeEmail.sender?.email}>\nPreview: ${activeEmail.preview}`;
-            }
+            const response = await axios.post('/ai/chat', {
+                message: inputValue
+            });
 
-            const response = await axios.post('/ai/chat', payload);
-
-            setMessages(prev => [...prev, {
+            const aiResponse = {
                 id: Date.now() + 1,
                 type: 'ai',
                 content: response.data.reply,
                 timestamp: new Date().toLocaleTimeString()
-            }]);
+            };
+            setMessages(prev => [...prev, aiResponse]);
         } catch (err) {
-            setMessages(prev => [...prev, {
+            console.error('AI Chat Error:', err);
+            const errorMessage = {
                 id: Date.now() + 1,
                 type: 'ai',
                 content: 'Sorry, I\'m having trouble connecting right now. Please try again later.',
                 timestamp: new Date().toLocaleTimeString()
-            }]);
+            };
+            setMessages(prev => [...prev, errorMessage]);
+            setError('Failed to get AI response');
         } finally {
             setIsTyping(false);
         }
     };
 
-    const handleSendMessage = () => sendMessage(inputValue);
-
-    const handleKeyDown = (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleSendMessage();
-        }
-    };
-
     const handleQuickAction = (action) => {
-        const messages = {
-            'draft-reply': activeEmail
-                ? `Help me draft a reply to this email from ${activeEmail.sender?.name}: "${activeEmail.subject}"`
-                : 'Help me draft a reply to this email',
-            'summarize': activeEmail
-                ? `Please summarize this email: Subject: "${activeEmail.subject}" - ${activeEmail.preview}`
-                : 'Please summarize this email thread',
-            'schedule': 'Help me schedule a meeting based on this email',
-            'translate': 'Please translate this email to English',
-        };
-        const msg = messages[action];
-        if (msg) sendMessage(msg);
+        let message = '';
+        switch (action) {
+            case 'draft-reply':
+                message = 'Help me draft a reply to this email';
+                break;
+            case 'summarize':
+                message = 'Please summarize this email thread';
+                break;
+            case 'schedule':
+                message = 'Help me schedule a meeting';
+                break;
+            case 'translate':
+                message = 'Please translate this email';
+                break;
+            default:
+                return;
+        }
+        setInputValue(message);
+        // Optionally auto-send the message
+        // handleSendMessage();
     };
 
     return (
-        <div className={`w-80 bg-white border-l border-gray-200 flex flex-col ${isMaximized ? 'w-full' : ''} ${className}`}>
+        <div className={`w-80 bg-white border-l border-gray-200 flex flex-col ${className}`}>
             {/* AI Panel Header */}
             <div className="p-4 border-b border-gray-200 flex items-center justify-between">
                 <div className="flex items-center gap-2">
@@ -101,19 +96,19 @@ const AIPanel = ({
                     </div>
                     <div>
                         <h3 className="font-semibold text-gray-900">AI Assistant</h3>
-                        <p className="text-xs text-gray-500">
-                            {activeEmail ? `Context: ${activeEmail.subject}` : 'Always ready to help'}
-                        </p>
+                        <p className="text-xs text-gray-500">Always ready to help</p>
                     </div>
                 </div>
                 <div className="flex items-center gap-1">
+                    {/* Maximize Button */}
                     <button
                         onClick={onMaximize}
                         className="p-1 text-gray-400 hover:text-gray-600 rounded"
-                        title={isMaximized ? 'Minimize' : 'Maximize'}
+                        title="Maximize"
                     >
-                        <i className={`fas ${isMaximized ? 'fa-compress' : 'fa-expand'} text-sm`}></i>
+                        <i className="fas fa-expand text-sm"></i>
                     </button>
+                    {/* Close Button */}
                     {onToggle && (
                         <button
                             onClick={onToggle}
@@ -130,31 +125,19 @@ const AIPanel = ({
             <div className="p-4 border-b border-gray-200">
                 <h4 className="text-sm font-medium text-gray-700 mb-3">Quick Actions</h4>
                 <div className="space-y-2">
-                    <button
-                        onClick={() => handleQuickAction('draft-reply')}
-                        className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2"
-                    >
+                    <button className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2">
                         <i className="fas fa-reply text-indigo-500"></i>
                         Draft Reply
                     </button>
-                    <button
-                        onClick={() => handleQuickAction('summarize')}
-                        className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2"
-                    >
+                    <button className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2">
                         <i className="fas fa-list text-green-500"></i>
                         Summarize Thread
                     </button>
-                    <button
-                        onClick={() => handleQuickAction('schedule')}
-                        className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2"
-                    >
+                    <button className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2">
                         <i className="fas fa-calendar text-blue-500"></i>
                         Schedule Meeting
                     </button>
-                    <button
-                        onClick={() => handleQuickAction('translate')}
-                        className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2"
-                    >
+                    <button className="w-full text-left px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg flex items-center gap-2">
                         <i className="fas fa-language text-purple-500"></i>
                         Translate
                     </button>
@@ -164,12 +147,12 @@ const AIPanel = ({
             {/* Chat Messages */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {messages.map((message) => (
-                    <AIChatMessage
+                    <AIChatMessage 
                         key={message.id}
                         message={message}
                     />
                 ))}
-
+                
                 {isTyping && (
                     <div className="flex items-center gap-2 text-gray-500">
                         <div className="w-6 h-6 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-full flex items-center justify-center">
@@ -182,7 +165,6 @@ const AIPanel = ({
                         </div>
                     </div>
                 )}
-                <div ref={messagesEndRef} />
             </div>
 
             {/* Chat Input */}
@@ -192,13 +174,13 @@ const AIPanel = ({
                         type="text"
                         value={inputValue}
                         onChange={(e) => setInputValue(e.target.value)}
-                        onKeyDown={handleKeyDown}
+                        onKeyPress={handleKeyPress}
                         placeholder="Ask AI anything..."
                         className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none text-sm"
                     />
                     <button
                         onClick={handleSendMessage}
-                        disabled={!inputValue.trim() || isTyping}
+                        disabled={!inputValue.trim()}
                         className="px-3 py-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white rounded-lg hover:from-purple-600 hover:to-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
                     >
                         <i className="fas fa-paper-plane text-sm"></i>
